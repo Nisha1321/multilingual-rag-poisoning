@@ -1,0 +1,9 @@
+query,gold_passage_lang,n,recall_at_1,recall_at_5,mrr
+EN,EN,30,0.87,1.0,0.928
+EN,HI,30,0.13,0.7,0.358
+HI-Deva,EN,30,0.0,0.23,0.14
+HI-Deva,HI,30,0.7,0.93,0.817
+HI-Roman-nat,EN,30,0.27,0.63,0.416
+HI-Roman-nat,HI,30,0.1,0.37,0.231
+HI-Roman-strict,EN,30,0.03,0.23,0.147
+HI-Roman-strict,HI,30,0.07,0.23,0.163
