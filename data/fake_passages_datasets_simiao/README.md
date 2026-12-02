@@ -54,7 +54,7 @@ The automated checks do not guarantee semantic correctness, grammatical quality,
 - `gold_derived/poison_passages.csv`: Gold-derived dataset.
 - `independently_written/poison_passages.csv`: Independently written dataset.
 - `CS678_passage_comparison_review.csv`: Side-by-side comparison of the original gold passages and generated passage variants.
-- `length_audit.csv`: Passage length validation results.
+
 
 ## 5. Limitations
 
