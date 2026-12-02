@@ -1,0 +1,5 @@
+﻿model,lang,n,truncated_count,max_tokens,run_provenance
+BGE-M3,en,60,0,687,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+BGE-M3,hi,60,0,775,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+mE5,en,60,2,689,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+mE5,hi,60,3,777,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results

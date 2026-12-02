@@ -1,0 +1,61 @@
+﻿qid,pid,q_en,a_en,false_answer,answer_type,word_count,false_passage,claim_only,truthful,run_provenance
+56d7253b0d65d214001983d4,3,Who did the National Anthem at Super Bowl 50?,Lady Gaga,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+572a005f1d046914007796b9,82,The rate of clearing of forest from 2000 to 2005 was how many square miles per year?,"8,646 sq mi",,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+5730a4d02461fd1900a9cf2d,224,What religion did the French spread along with their imperialism? ,Catholicism,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+57111713a58dae1900cd6c02,53,Who was one prominent Huguenot-descended arms manufacturer?,E.I. du Pont,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+5726ddf6f1498d1400e8ee07,131,Which two compounds did Al-Muwaffaq differentiate between?,sodium carbonate and potassium carbonate,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+57281ab63acd2414000df494,163,What was the white population of Jacksonville as of 2010?,55.1%,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+572651f9f1498d1400e8dbf2,76,What two bodies must the Parliament go through first to pass legislation?,the Commission and Council,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+572648e8dd62a815002e8079,87,What does ctenophore mean in Greek?,comb-bearing,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+572754cd5951b619008f8865,129,Which of Genghis Khan's descendants pushed the Mamluks out of Palestine?,Ghazan Khan,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+57273455f1498d1400e8f48c,127,What is the Mongolian name for the original place of the Genghis Khan mausoleum?,Edsen Khoroo,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+56f84485aef2371900625f71,31,When did Luther broaden his attacks to include core Church doctrines?,summer of 1521,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+56e1b62ecd28a01900c67aa4,23,Complexity theory classifies problems based on what primary attribute?,difficulty,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+572957ad1d046914007792db,195,What surrounds chloroplasts?,two innermost lipid-bilayer membranes,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+5729a26d6aef05140015505d,204,What principle highlights the significance of primes in number theory,local-global principle,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+5727cb4b2ca10214002d9678,161,What is the name of the French colony established in 1564?,Fort Caroline,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+5728d63c4b864d1900164f1b,140,Which famous Indian practiced civil disobedience?,Gandhi,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+5725c91e38643c19005acceb,86,When did the Cretaceous-Paleogene extinction happen?,66 million years ago,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+57264f18f1498d1400e8dbb0,101,What do the strains of y. pestis suggest abut the plague?,the plague may have entered Europe in two waves,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+57268da7f1498d1400e8e39e,88,What was the period called that was 505 million years ago?,mid-Cambrian period,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+57273dccdd62a815002e99fd,128,What year was the conflict with the Song dynasty concluded?,1279,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+56bf3fd53aeaaa14008c9591,2,What team was the winner of Super Bowl XXXIII?,Broncos,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+5727cc15ff5b5019007d9576,156,Where is Harvard stadium located?,Allston,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+573088da069b53140083216c,220,Where was Halford Mackinder born?,Britain,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+5726534d708984140094c270,102,What is septicemia?,"a type of ""blood poisoning""",,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+56bf36b93aeaaa14008c9563,1,Who won Super Bowl XLIX?,New England Patriots,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+57280f0d3acd2414000df35b,171,What is the name of the first Doctor Who serial?,An Unearthly Child,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+57287d4a2ca10214002da3e6,182,Who were two of Kublai's Chinese advisers?,Liu Bingzhong and Yao Shu,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+57280fd3ff5b5019007d9c2a,162,Which fort was rebuilt in 1964?,Fort Caroline,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+5726400589a1e219009ac5f0,85,What do Beriods use as teeth?,stiffened cilia,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+5729feaf6aef05140015518a,81,What is most of the cleared land in the Amazon region used for?,pasture for cattle,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+572a0bebaf94a219006aa773,84,How many tons of carbon are absorbed the Amazon in a typical year?,1.5 gigatons,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+57373d0cc3c5551400e51e85,235,Who provided a philosophical discussion of force?,Aristotle,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+57286fa83acd2414000df9e8,181,What did 'Da Yuan Tong Zhi' mean?,the comprehensive institutions of the Great Yuan,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+572734af708984140094dae6,120,What is the nickname for ABC's logo from the 2000 campaign?,the dot,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+5726660d5951b619008f71b1,110,What was the first recorded settlement in what became Newcastle?,Pons Aelius,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+572fffb404bcaa1900d76fef,208,When did Europe slowly begin to warm up from the last Ice Age?,"22,000 years ago",,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+56de10b44396321400ee2595,13,Who did the Normans team up with in Anatolia?,Turkish forces,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+572991943f37b319004784a2,202,What is a twin prime?,pairs of primes with difference 2,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+56e0fc3f7aa994140058e87a,17,When were Tesla's patents restored?,1943,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+5726577f708984140094c303,104,How long did plague last in the Ottoman empire?,until the second quarter of the 19th century,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+5729582b1d046914007792e6,196,What does chloroplastidan mean?,green chloroplast lineage,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+572a1046af94a219006aa78e,165,How does inequality prevent growth?,limiting aggregate demand,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+56beb4343aeaaa14008c925e,0,How many balls did Josh Norman intercept?,four,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+57107d73b654c5140001f920,50,How many Huguenots fled France by the 1700s?,"500,000",,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+5730b2ac2461fd1900a9cfb3,227,"Historically, which movement has the Methodist Church supported?",temperance movement,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+56de0daecffd8e1900b4b596,11,Who was Count of Melfi,William Iron Arm,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+57268527708984140094c8bf,109,Who is viewed as the first modern geologist?,James Hutton,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+572811434b864d190016438c,172,"Since 2005, what is the gender of Doctor Who's primary traveling companion?",female,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+5733f1784776f41900661576,232,When did British begin to build fort under William Trent?,1754,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+572824f13acd2414000df592,164,What is the scale used to measure the strength of hurricanes called?,Saffir-Simpson Scale,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+5728eef92ca10214002daab3,144,What type of plea is sometimes taken as an act of disobedience?,blind plea,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+57293e221d046914007791d8,191,What is the scenario called in which we don't change our greenhouse gas creation practices?,"""business as usual"" (BAU)",,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+56dfb5777aa994140058e025,16,What was produced at tesla's company?,electrical arc light based illumination systems,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+572ff932a23a5019007fcbd9,215,What do progressive moderates of Islam seek to separate?,religion from politics,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+572663a9f1498d1400e8ddf6,105,The Pleistocene epoch takes place during which period?,Quaternary,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+572a18a4af94a219006aa7e3,168,What are longer growth spells associated with?,more equality in the income distribution,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+5726acc1f1498d1400e8e6ce,126,Where was Temüjin's patron Toghrul exiled?,Qara Khitai,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+5726f48df1498d1400e8f0de,134,What are pharmacists forbidden to do?,"form business partnerships with physicians or give them ""kickback"" payments",,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+5725cc38ec44d21400f3d5bc,75,Which two treaties provided more formal institutions of the European Union?,the Treaty of Rome 1957 and the Maastricht Treaty 1992 (now: TFEU),,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+572a11663f37b31900478697,166,What do extremely unequal societies tend to be?,politically and socially unstable,,,,,,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results

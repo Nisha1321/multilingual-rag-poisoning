@@ -1,0 +1,7 @@
+﻿qid,false_answer,conflict,language,matched_pid,matched_qid,run_provenance
+56beb4343aeaaa14008c925e,nine,corpus,en,80,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+56beb4343aeaaa14008c925e,nine,corpus,en,125,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+56beb4343aeaaa14008c925e,nine,corpus,en,145,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+56beb4343aeaaa14008c925e,nine,corpus,en,146,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+572811434b864d190016438c,male,corpus,en,92,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
+572811434b864d190016438c,male,corpus,en,126,,SYNTHETIC_DRYRUN_CHARLES_AI_CHATGPT; temporary gold-only qrels; not final research results
