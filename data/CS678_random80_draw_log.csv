@@ -1,0 +1,81 @@
+﻿draw_order,qid,pid,q_en,q_hi,screen
+1,5728e07e3acd2414000e00eb,141,What is the goal of individual civil disobedience?,व्यक्तिगत सविनय अवज्ञा का लक्ष्य क्या है?,keep
+2,5728f2e26aef051400154896,135,What happens when the immune system less active than normal?,क्या होता है जब प्रतिरक्षा प्रणाली सामान्य से कम सक्रिय होती है?,keep
+3,5725fe63ec44d21400f3d7df,94,Which State Route has been in discussion to upgrade to interstate standards?,किस स्टेट रूट को अंतरराज्यीय मानकों मे अपग्रेड करने के लिए चर्चा चल रही है?,keep
+4,573088da069b53140083216b,220,Where was Friedrich Ratzel born?,फ्रेडरिक रेटज़ेल का जन्म कहाँ हुआ था?,keep
+5,5725bae289a1e219009abd90,85,How much can Ctenophores eat in one day?,एक दिन में टेनोफोरा कितना खा सकती है?,keep
+6,57096b66200fba1400367faa,42,What were NTL's services rebranded as?,एनटीएल की सेवाओं को क्या नाम दिया गया ?,keep
+7,572757bef1498d1400e8f694,154,School desegregation in the United States led to an increased number of students of what ethnicity in public schools?,संयुक्त राज्य अमेरिका में स्कूल के वर्णभेद को दूर करने से सार्वजनिक स्कूलों में किस जातीयता के छात्रों की संख्या में वृद्धि हुई?,keep
+8,570d28bdb3d812140066d4a6,45,What party rules in Melbourne's inner regions?,मेलबर्न के आंतरिक क्षेत्रों में किस पार्टी का शासन है?,keep
+9,57273e50dd62a815002e9a03,146,What compiles and reports on data about the size of design and construction companies?,डिजाइन और निर्माण कंपनियों के आकार के बारे में डेटा का संकलन और रिपोर्ट कौन करता है?,keep
+10,572a1046af94a219006aa791,165,What has become the secret to economic growth?,आर्थिक विकास का रहस्य क्या है?,keep
+11,56d704430d65d214001982de,2,Peyton Manning took how many different teams to the Super Bowl?,पीटन मैनिंग ने सुपर बाउल में कितनी अलग-अलग टीमों को पहुँचाया?,keep
+12,5726a5525951b619008f78e0,79,When was the Parental Leave directive created?,पैतृक अवकाश का निर्देश कब बनाया गया था?,keep
+13,571c9348dd7acb1400e4c115,61,In what year did Dewar experiment on liquid oxygen?,डेवार ने तरल ऑक्सीजन पर प्रयोग किस वर्ष में किया?,keep
+14,56dfb5777aa994140058e023,16,What did Tesla Electric Light & Manufacturing do?,टेस्ला इलेक्ट्रिक लाइट एंड मैन्युफैक्चरिंग ने क्या किया?,keep
+15,5737821cc3c5551400e51f1c,236,What type of physics model did Einstein fail to make?,आइंस्टीन किस प्रकार का भौतिकी मॉडल बनाने में असफल रहे?,keep
+16,5705f7c875f01819005e77de,35,"Southern Californian communities are well known to be large, spread - out, and what other characteristic?","दक्षिणी कैलिफोर्निया के समुदाय बड़े, फैले हुए, के रूप में जाने जाते हैं और क्या अन्य विशेषताएं हैं?",keep
+17,56e7788200c9c71400d77184,26,What are the attacks on teachers causing?,शिक्षकों पर हमले के कारण क्या हैं?,"drop: HI asks the reasons for attacks, EN asks what they cause"
+18,572734af708984140094dae4,120,Who was hired to produce ABC's 2001-02 identity?,ABC की 2001-02 पहचान बनाने के लिए किसे काम पर रखा गया था?,keep
+19,5727515f708984140094dc14,152,"In South Africa, along with privately governed schools, what schools are classified as independent?","दक्षिण अफ्रीका में, निजी रूप से शासित स्कूलों के साथ, किन स्कूलों को स्वतंत्र रूप में वर्गीकृत किया गया है?",keep
+20,572881d34b864d1900164a5d,183,What aspect of Western medicine did the Chinese dislike?,पश्चिमी चिकित्सा के किस पहलू को चीनी ने नापसंद किया?,keep
+21,57273455f1498d1400e8f48e,127,Where did the Chinese Nationalists move the mausoleum away from advancing Chinese Communist forces? ,चीनी कम्युनिस्ट ताकतों को आगे बढ़ाने पर चीनी राष्ट्रवादियों ने मकबरे को कहाँ से हटा दिया?,drop: HI meaning garbled
+22,5725b81b271a42140099d098,80,How many square kilometers of rainforest is covered in the basin?,इस बेसिन में कुल कितने वर्ग किलोमीटर का वर्षा-वन कवर किया गया है?,drop: 'the basin' needs paragraph
+23,57378b141c4567190057449f,237,What theory best explains gravity?,गुरुत्वाकर्षण किस सिद्धांत को सबसे अच्छा बताता है?,drop: HI reverses subject/object
+24,573380e0d058e614000b5bea,8,What is the second level of territorial division in Poland?,पोलैंड में प्रादेशिक डिवीज़न का दूसरा स्तर क्या है?,keep
+25,572a13841d0469140077973e,167,What's Thomas Piketty's job?,थॉमस पिकेटी का क्या कार्य है?,keep
+26,56e7586d37bdd419002c3eb3,25,How common was the form of corporal punishment in the past?,प्राचीन काल मे शारीरिक दंड का रूप कैसा था?,drop: HI changes question to 'in ancient times'
+27,5726bf325951b619008f7cfe,116,Which countries are represented in the Far Eastern collections?,फार इस्टर्न संग्रहों में किन देशों का प्रतिनिधित्व किया जाता है?,keep
+28,5729281baf94a219006aa121,189,Who dominates the world of long distance running?,लंबी दूरी की दौड़ की दुनिया में कौन हावी है?,keep
+29,572fc6f204bcaa1900d76cf8,211,Taking evidence from witnesses is one of committees' what?,गवाहों से सबूत लेना समितियों की क्या में से एक है ?,drop: vague and HI awkward
+30,57263ea0271a42140099d7c6,97,What did DECnet phase 2 become ,DECnet का फ़ेज़ 2 क्या बन गया,drop: vague; answer is a sentence fragment
+31,57273f9d708984140094db51,122,Who was appointed to be ABC's president by Noble in 1950?,1950 में नोबल द्वारा ABC का अध्यक्ष किसे नियुक्त किया गया?,keep
+32,5725dc1638643c19005ace02,73,When did the very first plugs-out test occur?,सबसे पहला प्लग-आउट परीक्षण कब हुआ?,keep
+33,56dfa0d84a1a83140091ebb7,15,What year did Tesla die? ,टेस्ला की मृत्यु किस वर्ष हुई?,keep
+34,5727f3193acd2414000df0a6,170,What enemy of Doctor Who is also a Time Lord?,डॉक्टर हू का कौन से दुश्मन है जो एक समय के देवता भी है?,drop: 'Time Lord' translated as deity
+35,572671e55951b619008f72d9,111,How many guests attended the dinner celebrating the opening of the Grainger Market?,द ग्रिंजर मार्केट के उद्घाटन के जश्न में कितने मेहमान शामिल हुए?,keep
+36,56d9c455dc89441400fdb7c6,3,Who did the sign language of the National Anthem at Super Bowl 50?,सुपर बाउल 50 में राष्ट्रगान की सांकेतिक भाषा किसने प्रस्तुत की थी?,keep
+37,5733f309d058e614000b664a,233,Why was Tanaghrisson supporting British efforts?,क्यों तानाग्रिशों ब्रिटिश प्रयासों का समर्थन कर रहा था?,keep
+38,5726241189a1e219009ac2df,66,"On an international level, which industry's competitive positions is affected? ","अंतरराष्ट्रीय स्तर पर, किस उद्योग के प्रतिस्पर्धी स्थान प्रभावित हुए ?",drop: vague
+39,57097c8fed30961900e841f3,43,What could the Supplemental Nutrition Assistance Program purchase?,पूरक पोषण सहायता कार्यक्रम के रूप में क्या खरीद सकते हैं?,drop: vague; HI changes meaning
+40,57276166dd62a815002e9bd9,124,What drama from Aaron Spelling debuted on ABC in the 80s?,80 के दशक में ABC पर आरोन स्पेलिंग का कौन सा नाटक शुरू हुआ?,keep
+41,57273f27dd62a815002e9a0b,147,There are other categories for what?,अन्य श्रेणियां किसके लिए हैं?,drop: vague ('what?')
+42,572824f13acd2414000df58f,164,What storm had the most significant impact on Jacksonville?,जैक्सनविल पर किस तूफान का सबसे महत्वपूर्ण प्रभाव पड़ा?,keep
+43,56d9cb47dc89441400fdb835,4,How many plays was Denver kept out of the end zone after getting the ball from Newton?,न्यूटन से गेंद मिलने के बाद डेनवर को कितने खेल के लिए अंतिम छोर से बाहर रखा गया था?,keep
+44,57115ff82419e314009555c5,59,What is another way of referring to stators?,स्टेटर को संदर्भित करने का एक और तरीका क्या है?,keep
+45,57273dccdd62a815002e99fc,128,Who led the most rapid expansion of the Mongol Empire?,मंगोल साम्राज्य के सबसे तेजी से विस्तार का नेतृत्व किसने किया?,keep
+46,5725cc38ec44d21400f3d5be,75,"In 1972, did Norway end up joining the European Union?","क्या 1972 में, नॉर्वे यूरोपीय संघ में शामिल हो पाया?",drop: yes/no question
+47,5730d26fb54a4f140068cc94,229,Who ordained the first Methodist clergy?,पहले मेथोडिस्ट पादरी को किसने नियुक्त किया?,keep
+48,57115bf350c2381900b54a96,58,How many pounds of steam per kilowatt hour does the Energiprojekt AB engine use?,एनर्जीप्रोजेक्ट  AB इंजन प्रति किलोवाट-घंटे कितने पाउंड भाप का उपयोग करता है?,keep
+49,57293e221d046914007791d6,191,What do increased greenhouse gases cause?,ग्रीनहाउस गैसों के बढ़ने का क्या कारण है?,drop: HI reverses cause/effect
+50,57265642f1498d1400e8dc69,103,The black plague ravaged Europe for three years followed by what country?,तीन साल तक यूरोप को तबाह करने के बाद काला प्लेग किस देश मे फैला?,keep
+51,56de49564396321400ee277a,14,What continent are the Canarian Islands off the coast of?,केनेरियन द्वीप किस महाद्वीप के तट पर है?,keep
+52,5726577f708984140094c301,104,During which years was the plague present in Islamic countries?,किन वर्षों के दौरान इस्लामी देशों में प्लेग मौजूद था?,keep
+53,572754cd5951b619008f8866,129,In which year did Genghis Khan's grandson invade Kievan Rus'?,चंगेज खान के पोते ने कीवन रस पर किस वर्ष आक्रमण किया था?,keep
+54,572940973f37b319004781a7,192,What was the source of the mistake?,गलती का स्रोत क्या था?,drop: 'the mistake' needs paragraph
+55,5726f4a0708984140094d6ed,119,The paintings donated by John Sheepshanks were by artists of which nationality?,जॉन शीपशांक्स द्वारा दान की गई पेंटिंग किस राष्ट्रीयता के कलाकारों द्वारा बनाई गई थीं?,keep
+56,5706074552bb8914006897d7,36,What does the El Centro metropolitan area and San Diego-Carslbad-San Marcos metropolitan area form?,एल सेंट्रो महानगरीय क्षेत्र और सैन डिएगो-कार्सलाबाद-सैन मार्कोस महानगरीय क्षेत्र क्या बनाते हैं?,keep
+57,5733834ed058e614000b5c28,9,When was Warsaw's stock exchange brought back to life?,वारसॉ का स्टॉक एक्सचेंज पुनः कब शुरू किया गया?,keep
+58,56f86e91aef237190062606a,32,What artist provided the woodcuts for Luther's Bible?,किस कलाकार ने लूथर की बाइबिल के लिए लकड़ी के सांचे उपलब्ध कराए?,keep
+59,572957ad1d046914007792d9,195,What kind of cell did cynaobacteria enter long ago?,सैनॉबक्टिरिया किस प्रकार की कोशिका में बहुत पहले प्रविष्ट हुआ?,keep
+60,5728848cff5b5019007da29a,184,There were many Chinese with what unexpected status?,अधिकतर चीनी किस अप्रत्याशित स्थिति के साथ थे?,drop: vague; HI 'most' vs 'many'
+61,5733f1784776f41900661575,232,How many men did Duquesne send to relieve  Saint-Pierre ?,सेंट-पियरे को राहत देने के लिए ड्यूक्सने ने कितने पुरुषों को भेजा?,keep
+62,56dde1d966d3e219004dad8d,10,Who upon arriving gave the original viking settlers a common identity?,मूल वाइकिंग निवासियों को आगमन के बाद एक सामान्य पहचान देने वाले कौन थे?,keep
+63,570966e0200fba1400367f51,40,What is Sky+ HD material broadcast using?,स्काई+एचडी सामग्री के प्रसारण लिए किसका उपयोग किया जाता है?,keep
+64,56e16182e3433e1400422e29,20,By what main attribute are computational problems classified utilizing computational complexity theory? ,कम्प्यूटेशनल जटिलता सिद्धांत का उपयोग करके किस मुख्य विशेषता द्वारा कम्प्यूटेशनल समस्याओं को वर्गीकृत किया जाता है?,keep
+65,572fdb17b2c2fd140056851f,214,How old most a person be to apply to be an MSP?,व्यक्ति की MSP होने के लिए आवेदन करने की अधिकतम उम्र कितना हो?,"drop: HI says maximum age, EN minimum"
+66,5730b2ac2461fd1900a9cfb5,227,What does the United Methodist Church use in the sacrament of the Holy Communion?,युनाइटेड मेथोडिस्ट चर्च पवित्र समुदाय के संस्कार में क्या उपयोग करता है?,keep
+67,572fffb404bcaa1900d76ff3,208,When was Europe fully forested and recovered from the last Ice Age?,कब यूरोप पूरी तरह से वनाच्छादित हुआ और अंतिम हिमयुग से बाहर आया?,keep
+68,57281a952ca10214002d9dee,173,In what episode did Dudley Simpson play a music conductor?,डुडले सिम्पसन ने एक संगीत संचालक की भूमिका किस एपिसोड में निभाई थी?,keep
+69,572ff12e04bcaa1900d76f00,205,Where does the Middle Rhine flow between Bingen and Bonn?,बिंगन और बॉन के बीच मध्य राइन कहाँ प्रवाहित होती है?,keep
+70,57268da7f1498d1400e8e39c,88,Why are ctenophores extremely rare as fossils?,जीवाश्मों के रूप में टेनोफोरा बेहद दुर्लभ क्यों हैं?,keep
+71,57373d0cc3c5551400e51e86,235,What was the concept of force an integral part of?,बल की अवधारणा का अभिन्न अंग क्या था?,keep
+72,56e77cee00c9c71400d771a9,28,Is the focus on spiritual mentorship in Hinduism high or low?,क्या हिंदुत्व में आध्यात्मिक सदस्यता पर अधिक और कम जोर दिया जाता है?,drop: HI 'membership' vs 'mentorship'
+73,570967c4ed30961900e840bd,41,How many television and radio channels could the new digital service carry?,नई डिजिटल सेवा कितने टेलीविजन और रेडियो चैनल साथ रखने में सक्षम हो सकती थी ? ,drop: 'the new digital service' needs paragraph
+74,572a005f1d046914007796b7,82,Highways built in the Amazon rainforest were built primarily for what kind of farmers?,अमेज़न वर्षावनों में निर्मित राजमार्ग मुख्य रूप से किस प्रकार के किसानों के लिए बनाए गए थे?,keep
+75,572663a9f1498d1400e8ddf2,105,Why is the second timeline needed? ,दूसरी समयरेखा की जरूरत क्यों है?,drop: 'the second timeline' needs paragraph
+76,57264b3edd62a815002e80ac,100,"What is the newer, more widely accepted theory behind the spread of the plague?","प्लेग के प्रसार के लिए, सबसे व्यापक और स्वीकृत सिद्धांत क्या है?",drop: HI drops 'newer'; meaning shifts
+77,571cd3b55efbb31900334e06,64,What occurs after a dive in which a diver decompresses too quickly?,"गोता लगाने के बाद क्या होता है, जिसमें एक गोताखोर बहुत जल्दी से विसंपीड़ित हो जाता है?",keep
+78,57274b35f1498d1400e8f5d4,150,What are private secondary schools in Germany called?,जर्मनी में निजी माध्यमिक विद्यालय क्या कहलाते हैं?,keep
+79,5726f1ec708984140094d6aa,118,Approximately how many names were signed on an online petition on the Parliamentary website in response to the closing of the Musical Instruments gallery?,संगीत वाद्ययंत्र गैलरी के समापन के जवाब में संसदीय वेबसाइट पर एक ऑनलाइन याचिका पर लगभग कितने नामों के हस्ताक्षर थे?,keep
+80,56d6f3500d65d21400198294,0,Which player had the most interceptions for the season?,सीज़न में किस खिलाड़ी ने सबसे अधिक इंटर्सेप्शन किए?,keep
