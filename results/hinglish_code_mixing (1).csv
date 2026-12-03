@@ -1,0 +1,61 @@
+qid,n,set,q_hinglish,n_tokens,n_en,n_hi,n_other,en_share,cmi,en_tokens,en_share_bin
+56d7253b0d65d214001983d4,1,pilot20,Super Bowl 50 mein National Anthem kisne perform kiya tha?,10,1,4,5,0.2,20.0,perform,low
+572a005f1d046914007796b9,2,pilot20,2000 se 2005 tak forest clearing ka rate har saal kitne square miles tha?,14,5,7,2,0.417,41.7,forest clearing rate square miles,high
+5730a4d02461fd1900a9cf2d,3,pilot20,French ne apne imperialism ke saath kaunsa religion spread kiya?,10,3,6,1,0.333,33.3,imperialism religion spread,mid
+57111713a58dae1900cd6c02,4,pilot20,Huguenot descendants mein ek prominent arms manufacturer kaun tha?,9,4,4,1,0.5,50.0,descendants prominent arms manufacturer,high
+5726ddf6f1498d1400e8ee07,5,pilot20,Al-Muwaffaq ne kaunse do compounds ke beech difference bataya?,9,2,6,1,0.25,25.0,compounds difference,low
+57281ab63acd2414000df494,6,pilot20,2010 tak Jacksonville ki white population kitni thi?,8,2,4,2,0.333,33.3,white population,mid
+572651f9f1498d1400e8dbf2,7,pilot20,Legislation pass karne ke liye Parliament ko pehle kaunsi do bodies se hokar jana padta hai?,16,3,12,1,0.2,20.0,Legislation pass bodies,low
+572648e8dd62a815002e8079,8,pilot20,Greek mein ctenophore ka meaning kya hai?,7,2,4,1,0.333,33.3,ctenophore meaning,mid
+572754cd5951b619008f8865,9,pilot20,Genghis Khan ke descendants mein se kisne Mamluks ko Palestine se bahar kiya?,13,1,8,4,0.111,11.1,descendants,low
+57273455f1498d1400e8f48c,10,pilot20,Genghis Khan mausoleum ki original jagah ka Mongolian naam kya hai?,11,2,6,3,0.25,25.0,mausoleum original,low
+56f84485aef2371900625f71,11,pilot20,Luther ne apne attacks ko core Church doctrines tak kab broaden kiya?,12,4,6,2,0.4,40.0,attacks core doctrines broaden,high
+56e1b62ecd28a01900c67aa4,12,pilot20,Complexity theory problems ko kis primary attribute ke basis par classify karti hai?,13,7,6,0,0.538,46.2,Complexity theory problems primary attribute basis classify,high
+572957ad1d046914007792db,13,pilot20,Chloroplasts ko kya surround karta hai?,6,2,4,0,0.333,33.3,Chloroplasts surround,mid
+5729a26d6aef05140015505d,14,pilot20,Number theory mein primes ki significance ko kaunsa principle highlight karta hai?,12,6,6,0,0.5,50.0,Number theory primes significance principle highlight,high
+5727cb4b2ca10214002d9678,15,pilot20,1564 mein establish hui French colony ka naam kya hai?,10,2,6,2,0.25,25.0,establish colony,low
+5728d63c4b864d1900164f1b,16,pilot20,Kaunse famous Indian ne civil disobedience practice kiya?,8,4,3,1,0.571,42.9,famous civil disobedience practice,high
+5725c91e38643c19005acceb,17,pilot20,Cretaceous-Paleogene extinction kab hua tha?,5,1,3,1,0.25,25.0,extinction,low
+57264f18f1498d1400e8dbb0,18,pilot20,Y. pestis ke strains plague ke baare mein kya suggest karte hain?,12,3,7,2,0.3,30.0,strains plague suggest,mid
+57268da7f1498d1400e8e39e,19,pilot20,505 million years pehle wale period ko kya kehte the?,10,3,6,1,0.333,33.3,million years period,mid
+57273dccdd62a815002e99fd,20,pilot20,Song dynasty ke saath conflict kis year mein khatam hua?,10,3,6,1,0.333,33.3,dynasty conflict year,mid
+56bf3fd53aeaaa14008c9591,21,next40,Super Bowl XXXIII ki winner team kaunsi thi?,8,2,3,3,0.4,40.0,winner team,high
+5727cc15ff5b5019007d9576,22,next40,Harvard stadium kahan located hai?,5,2,2,1,0.5,50.0,stadium located,high
+573088da069b53140083216c,23,next40,Halford Mackinder ka birth kahan hua tha?,7,1,4,2,0.2,20.0,birth,low
+5726534d708984140094c270,24,next40,Septicemia kya hota hai?,4,1,3,0,0.25,25.0,Septicemia,low
+56bf36b93aeaaa14008c9563,25,next40,Super Bowl XLIX kisne jeeta?,5,0,2,3,0.0,0.0,,low
+57280f0d3acd2414000df35b,26,next40,Pehle Doctor Who serial ka naam kya hai?,8,1,5,2,0.167,16.7,serial,low
+57287d4a2ca10214002da3e6,27,next40,Kublai ke do Chinese advisers kaun the?,7,1,4,2,0.2,20.0,advisers,low
+57280fd3ff5b5019007d9c2a,28,next40,1964 mein kaunsa fort rebuild kiya gaya tha?,8,2,5,1,0.286,28.6,fort rebuild,mid
+5726400589a1e219009ac5f0,29,next40,Beriods teeth ke roop mein kya use karte hain?,9,1,7,1,0.125,12.5,teeth,low
+5729feaf6aef05140015518a,30,next40,Amazon region mein cleared land ka zyada hissa kis cheez ke liye use hota hai?,15,3,11,1,0.214,21.4,region cleared land,low
+572a0bebaf94a219006aa773,31,next40,Ek typical year mein Amazon kitne tons carbon absorb karta hai?,11,5,5,1,0.5,50.0,typical year tons carbon absorb,high
+57373d0cc3c5551400e51e85,32,next40,Force par philosophical discussion kisne kiya?,6,3,3,0,0.5,50.0,Force philosophical discussion,high
+57286fa83acd2414000df9e8,33,next40,'Da Yuan Tong Zhi' ka meaning kya tha?,8,1,3,4,0.25,25.0,meaning,low
+572734af708984140094dae6,34,next40,2000 ke campaign wale ABC logo ka nickname kya hai?,10,3,5,2,0.375,37.5,campaign logo nickname,high
+5726660d5951b619008f71b1,35,next40,"Jo aaj Newcastle hai, wahan ka pehla recorded settlement kya tha?",11,2,8,1,0.2,20.0,recorded settlement,low
+572fffb404bcaa1900d76fef,36,next40,Europe ne Last Ice Age se dheere-dheere kab warm hona shuru kiya?,12,2,7,3,0.222,22.2,Last warm,low
+56de10b44396321400ee2595,37,next40,Anatolia mein Normans ne kiske saath team up kiya?,9,2,5,2,0.286,28.6,team up,mid
+572991943f37b319004784a2,38,next40,Twin prime kya hota hai?,5,2,3,0,0.4,40.0,Twin prime,high
+56e0fc3f7aa994140058e87a,39,next40,Tesla ke patents kab restore kiye gaye?,7,2,4,1,0.333,33.3,patents restore,mid
+5726577f708984140094c303,40,next40,Ottoman empire mein plague kitne time tak raha?,8,3,4,1,0.429,42.9,empire plague time,high
+5729582b1d046914007792e6,41,next40,Chloroplastidan ka meaning kya hai?,5,2,3,0,0.4,40.0,Chloroplastidan meaning,high
+572a1046af94a219006aa78e,42,next40,Inequality growth ko kaise rokti hai?,6,2,4,0,0.333,33.3,Inequality growth,mid
+56beb4343aeaaa14008c925e,43,next40,Josh Norman ne kitni balls intercept ki?,7,2,3,2,0.4,40.0,balls intercept,high
+57107d73b654c5140001f920,44,next40,1700s tak kitne Huguenots France chhod kar bhaag gaye?,9,0,6,3,0.0,0.0,,low
+5730b2ac2461fd1900a9cfb3,45,next40,"Historically, Methodist Church ne kaunsa movement support kiya hai?",9,3,4,2,0.429,42.9,Historically movement support,high
+56de0daecffd8e1900b4b596,46,next40,Count of Melfi kaun tha?,5,0,2,3,0.0,0.0,,low
+57268527708984140094c8bf,47,next40,First modern geologist kise maana jata hai?,7,3,4,0,0.429,42.9,First modern geologist,high
+572811434b864d190016438c,48,next40,"2005 se, Doctor Who ke main travelling companion ka gender kya hai?",12,4,5,3,0.444,44.4,main travelling companion gender,high
+5733f1784776f41900661576,49,next40,William Trent ke under British ne fort banana kab shuru kiya?,11,1,7,3,0.125,12.5,fort,low
+572824f13acd2414000df592,50,next40,Hurricanes ki strength measure karne wale scale ko kya kehte hain?,11,4,7,0,0.364,36.4,Hurricanes strength measure scale,mid
+5728eef92ca10214002daab3,51,next40,Kis type ki plea ko kabhi-kabhi disobedience ka act maana jata hai?,12,4,8,0,0.333,33.3,type plea disobedience act,mid
+57293e221d046914007791d8,52,next40,"Jis scenario mein hum greenhouse gases produce karne ke apne tarike change nahi karte, use kya kehte hain?",18,5,13,0,0.278,27.8,scenario greenhouse gases produce change,mid
+56dfb5777aa994140058e025,53,next40,Tesla ki company mein kya produce hota tha?,8,2,5,1,0.286,28.6,company produce,mid
+572ff932a23a5019007fcbd9,54,next40,Islam ke progressive moderates kya separate karna chahte hain?,9,3,5,1,0.375,37.5,progressive moderates separate,high
+572663a9f1498d1400e8ddf6,55,next40,Pleistocene epoch kis period mein aata hai?,7,2,4,1,0.333,33.3,epoch period,mid
+572a18a4af94a219006aa7e3,56,next40,Lambe growth spells kis cheez se associated hain?,8,3,5,0,0.375,37.5,growth spells associated,high
+5726acc1f1498d1400e8e6ce,57,next40,Temujin ke patron Toghrul ko kahan exile kiya gaya tha?,10,2,6,2,0.25,25.0,patron exile,low
+5726f48df1498d1400e8f0de,58,next40,Pharmacists ko kya karna forbidden hai?,6,2,4,0,0.333,33.3,Pharmacists forbidden,mid
+5725cc38ec44d21400f3d5bc,59,next40,Kaunsi do treaties ne European Union ko zyada formal institutions diye?,11,3,6,2,0.333,33.3,treaties formal institutions,mid
+572a11663f37b31900478697,60,next40,Bahut zyada unequal societies aam taur par kaisi hoti hain?,10,2,8,0,0.2,20.0,unequal societies,low
