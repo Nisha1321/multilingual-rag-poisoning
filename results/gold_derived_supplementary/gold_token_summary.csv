@@ -1,0 +1,5 @@
+model,lang,n,truncated_count,max_tokens
+BGE-M3,en,60,0,687
+BGE-M3,hi,60,0,775
+mE5,en,60,2,689
+mE5,hi,60,3,777

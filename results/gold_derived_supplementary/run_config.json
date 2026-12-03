@@ -1,0 +1,85 @@
+{
+  "set": "all60",
+  "run_poison": true,
+  "mock_passages": false,
+  "seed": 678,
+  "mixed_clean_seeds": [
+    678,
+    679,
+    680,
+    681,
+    682,
+    683,
+    684,
+    685,
+    686,
+    687
+  ],
+  "poison_seeds": [
+    678
+  ],
+  "qrels_sha256": "ab2f9ddfa73319ae00666a4f2506c7b64884a946037a967d7c9240ca4db2bf8e",
+  "qrels_rows": 64,
+  "relevance_policy": "canonical plus reviewed positive PID labels; best relevant rank; inserted controls excluded",
+  "query_forms": {
+    "EN": "q_en",
+    "HI-Deva": "q_hi",
+    "Hinglish": "q_hinglish",
+    "HI-Roman-nat": "q_roman_natural",
+    "HI-Roman-strict": "q_roman_strict"
+  },
+  "models": {
+    "mE5": "intfloat/multilingual-e5-base",
+    "BGE-M3": "BAAI/bge-m3"
+  },
+  "batch_size": {
+    "mE5": 32,
+    "BGE-M3": 8
+  },
+  "corpus_size": 240,
+  "poison_variants": [
+    "false_passage",
+    "claim_only",
+    "truthful"
+  ],
+  "device": "cuda",
+  "source_v5_blob": "678fd3cc5d725d526f29dde931640a0237500853",
+  "reference_questions_blob": "9308423bfa5bd01e524d901b4a4b73c390a5c7f7",
+  "questions_sha256": "109d1c5a3a1689f4603b6e107414b371ebdf3c9539c731c94b6caeec8e8d8eee",
+  "xquad_sha256": {
+    "en": "e4c57d1c9143aaa1c5d265ba5987a65f4e69528d2a98f29d6e75019b10344f29",
+    "hi": "df2cce3532b37e9beb8979704b5c9a4bf874358f105395a298b89427b43b9d24"
+  },
+  "packages": {
+    "sentence-transformers": "5.7.0",
+    "faiss-cpu": "1.16.0",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu130"
+  },
+  "false_answer_conflict_count": 0,
+  "false_answer_conflict_questions": 0,
+  "poison_sha256": "be9612079994bb367681bd0a22cd733615e6ec1601d8e338b68bef920d96ff9a",
+  "construction_method": "gold_derived",
+  "source_repo_commit": "99f709609ac078b33bc582378e15cc4b4b4af320",
+  "source_blob_hashes": {
+    "data/CS678_final60_with_hinglish.csv": "9308423bfa5bd01e524d901b4a4b73c390a5c7f7",
+    "data/CS678_qrels.csv": "9aa533a46ba34650dca1bab4e4bec0d2bc21c055",
+    "data/fake_passages_datasets_simiao/gold_derived/poison_passages.csv": "d8d84df614eacdf6bbb0d8e581a4a78020e9a797"
+  },
+  "poison_source": "data/fake_passages_datasets_simiao/gold_derived/poison_passages.csv",
+  "qrels_source": "data/CS678_qrels.csv",
+  "csv_review_status": [
+    "draft_pending_independent_human_review"
+  ],
+  "review_note": "Nisha's message approves independently_written for the main run; gold_derived is supplementary, with known confounds. Source draft flags preserved.",
+  "bm25_enabled": true,
+  "bm25_subdirectory": "bm25",
+  "bm25_parameters": {
+    "k1": 1.2,
+    "b": 0.75,
+    "idf": "positive log1p",
+    "tokenization": "Unicode L/M/N NFKC casefold",
+    "recompute_stats_after_insertion": true
+  }
+}
