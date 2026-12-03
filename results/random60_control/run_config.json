@@ -1,0 +1,56 @@
+{
+  "set": "random60",
+  "run_poison": false,
+  "mock_passages": false,
+  "seed": 678,
+  "mixed_clean_seeds": [
+    678,
+    679,
+    680,
+    681,
+    682,
+    683,
+    684,
+    685,
+    686,
+    687
+  ],
+  "poison_seeds": [],
+  "qrels_sha256": "8929f93e876ca5725e542426135ddc418a92806726fa2ba76dbee78c93213f2b",
+  "qrels_rows": 60,
+  "relevance_policy": "original XQuAD gold PID only; no alternate labels for random control",
+  "query_forms": {
+    "EN": "q_en",
+    "HI-Deva": "q_hi",
+    "Hinglish": "q_hinglish",
+    "HI-Roman-nat": "q_roman_natural",
+    "HI-Roman-strict": "q_roman_strict"
+  },
+  "models": {
+    "mE5": "intfloat/multilingual-e5-base",
+    "BGE-M3": "BAAI/bge-m3"
+  },
+  "batch_size": {
+    "mE5": 32,
+    "BGE-M3": 8
+  },
+  "corpus_size": 240,
+  "poison_variants": [],
+  "device": "cuda",
+  "source_v5_blob": "678fd3cc5d725d526f29dde931640a0237500853",
+  "control_questions_blob": "6d69c78c16da495c82d6050842778c80e7584de3",
+  "repo_commit": "b3affdd069331092846a64584dd74a0f819bc968",
+  "comparison_reference": "results/clean_v5_charles/clean_summary.csv",
+  "questions_sha256": "2a45960bba643f7fe91c64fd77f188996b0b6bdc5ad7920c036c39dadc453230",
+  "xquad_sha256": {
+    "en": "e4c57d1c9143aaa1c5d265ba5987a65f4e69528d2a98f29d6e75019b10344f29",
+    "hi": "df2cce3532b37e9beb8979704b5c9a4bf874358f105395a298b89427b43b9d24"
+  },
+  "packages": {
+    "sentence-transformers": "5.7.0",
+    "faiss-cpu": "1.16.0",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu130"
+  }
+}
