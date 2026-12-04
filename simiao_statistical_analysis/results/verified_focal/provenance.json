@@ -1,0 +1,13 @@
+{
+  "status": "Independently calculated from paired counts verified in prior GitHub connector read; not an output of full v6 notebook execution. No bootstrap CIs in this preliminary file.",
+  "commit": "0ab5a0a5307aea3dcd6b83ca0b6838be2ae18e8d",
+  "source_files": {
+    "results/final_run/clean_per_query.csv": "956269ea54626f78631c24131fd6758c03a4c632",
+    "results/final_run/injected_per_query_mE5.csv": "486285880ba8032ba3dfd0c1cf32f61e8a2"
+  },
+  "family": "six post hoc exploratory paired binary contrasts; exact two-sided McNemar; Holm across six tests",
+  "selected_model": "mE5",
+  "corpus": "Mixed",
+  "seed": 678,
+  "n_questions": 60
+}
