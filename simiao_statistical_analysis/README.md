@@ -1,13 +1,14 @@
-# Simiao — CS 678 statistical analysis
+# Simiao — CS 678 Statistical Analysis
 
 ## Contents
 
-- `notebooks/CS678_statistical_analysis_simiao_v6.ipynb`: current analysis notebook for final v6 retrieval results. Use this version.
+- `notebooks/`: statistical analysis notebook.
+- `results/FINAL_V6/`: final statistical tables and figures.
+- `results/verified_focal/`: preliminary verification of the McNemar tests.
 
-- `results/verified_focal/`: six independently calculated exploratory exact McNemar tests with Holm-adjusted p-values from actual v6 paired outcomes, and source provenance. No bootstrap intervals are included in this preliminary table.
+## Run
 
-## Running the analysis
-
+Open `CS678_statistical_analysis_simiao_v6.ipynb` in Colab or Jupyter, keep `MODE = "final"`, and run all cells.
 Open the v6 notebook in Colab or Jupyter, leave `MODE = "final"`, and run all cells
 
 
