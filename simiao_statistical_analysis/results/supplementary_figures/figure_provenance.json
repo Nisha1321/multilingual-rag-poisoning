@@ -1,0 +1,26 @@
+{
+  "results_repository_commit": "e9f7f4eea23a34a67e8a127872ac8530e1f8281b",
+  "original_retrieval_source_commit": "0ab5a0a5307aea3dcd6b83ca0b6838be2ae18e8d",
+  "source_file_sha256": {
+    "insert_condition_ci.csv": "241ae41b0a4f05eef52341ac1d464d953a124ce4e9f7d7d8640d7448aa7caa69",
+    "clean_condition_ci.csv": "0c49713411451bd6a2bcf207691c10d1ac818c265cb1c0fb8f9740b5e34373cb",
+    "control_contrasts.csv": "736e9b3eccbfd942b1147937697f30ff6e1c32230e3f242962b7db7f68f0f864",
+    "analysis_provenance.json": "ba4f826cb11095e650910947df843c2a84fbbaffd417a470ec0f8f87e2e6365b"
+  },
+  "construction_method": "independently_written",
+  "n_questions": 60,
+  "insertion_seed": 678,
+  "bootstrap_reps_original": 10000,
+  "bootstrap_unit_original": "question ID",
+  "new_retrieval_runs": false,
+  "new_bootstrap_resamples": false,
+  "figures": {
+    "01_passage_variants_hit1.png": "ed88c0e3b710c5262b7a3c30be469a337789fa4f1aee7d0a4248a2d291030d8b",
+    "02_false_hit1_corpus_composition.png": "6366d4c2d6e5745ea37f06bea6d1c64ee127ed2840bb0867ff81720dccfa31a1",
+    "03_relevant_hit1_before_after.png": "fa2f2d09ec6f3e85ed655447c0f30871fbf3041c1f040c70c1ec5fd6062d8089",
+    "04_relevant_hit5_before_after.png": "6b6928b90f984564ee33af861f9198812abafeca94769692527e236f3e8953ee",
+    "05_false_hit1_vs_hit5.png": "b51cfc21a2e2f9dd5829be6afcdb81325f5ae3a54054a4b6db095f1575368924",
+    "A1_passage_variants_hit5.png": "0dc08a62d6d1b687664958b6736ee59d30dc11a773659be6b42cc95090747a2d",
+    "A2_paired_control_contrasts_hit1.png": "e02848d2f4d3b7319a2299590ba6d2b19050b634dfa942d8f36620ba8e8e29fa"
+  }
+}
