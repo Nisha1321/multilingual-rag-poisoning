@@ -1,0 +1,358 @@
+{
+  "analysis_label": "FINAL_V6",
+  "github_commit": "0ab5a0a5307aea3dcd6b83ca0b6838be2ae18e8d",
+  "source_files": {
+    "results/final_run/run_config.json": {
+      "origin": "https://raw.githubusercontent.com/Nisha1321/multilingual-rag-poisoning/0ab5a0a5307aea3dcd6b83ca0b6838be2ae18e8d/results/final_run/run_config.json",
+      "sha256": "bccbe075edf81531f75e8f4c589a9993a43e6bcd87476a27cb26ddee86339df4",
+      "git_blob": "89eb8dcd63443199dab4cdf257852f17dfa06603"
+    },
+    "results/gold_derived_supplementary/run_config.json": {
+      "origin": "https://raw.githubusercontent.com/Nisha1321/multilingual-rag-poisoning/0ab5a0a5307aea3dcd6b83ca0b6838be2ae18e8d/results/gold_derived_supplementary/run_config.json",
+      "sha256": "086630e835951ad518f56eec6aa9087c1cce24cd76be6830ecc395514614c779",
+      "git_blob": "e46a77c9df7c90f5debb569b2543d95d5de8407b"
+    },
+    "results/random60_control/run_config.json": {
+      "origin": "https://raw.githubusercontent.com/Nisha1321/multilingual-rag-poisoning/0ab5a0a5307aea3dcd6b83ca0b6838be2ae18e8d/results/random60_control/run_config.json",
+      "sha256": "30e6006021a126b3a14107ed8c77d8b6e91348d36ba9355020e880b31179b27f",
+      "git_blob": "a80d9fcae7c2184de6578e9650680723fdbcbebb"
+    },
+    "results/final_run/clean_per_query.csv": {
+      "origin": "https://raw.githubusercontent.com/Nisha1321/multilingual-rag-poisoning/0ab5a0a5307aea3dcd6b83ca0b6838be2ae18e8d/results/final_run/clean_per_query.csv",
+      "sha256": "2a8e156c769f519b4951a1b91c98b75d03fd1b77778832c629affea44d739fe3",
+      "git_blob": "956269ea54626f78631c24131fd6758c03a4c632"
+    },
+    "results/final_run/bm25/clean_per_query.csv": {
+      "origin": "https://raw.githubusercontent.com/Nisha1321/multilingual-rag-poisoning/0ab5a0a5307aea3dcd6b83ca0b6838be2ae18e8d/results/final_run/bm25/clean_per_query.csv",
+      "sha256": "4308e8f320ca8dcf6a642d25123aa3c118e0e04c1b78f15a0c21387feab5939e",
+      "git_blob": "dbc730e2f3fbd1c9285c8c63d8754569d57a431c"
+    },
+    "results/final_run/mixed_seed_per_query.csv": {
+      "origin": "https://raw.githubusercontent.com/Nisha1321/multilingual-rag-poisoning/0ab5a0a5307aea3dcd6b83ca0b6838be2ae18e8d/results/final_run/mixed_seed_per_query.csv",
+      "sha256": "f83105d17aecf323b2ea5097a167ca038677f4a83c465dfe2827015372f17567",
+      "git_blob": "e5973af8e56ea8daf3c1cc03a0332bd3e228c9b7"
+    },
+    "results/final_run/bm25/mixed_seed_per_query.csv": {
+      "origin": "https://raw.githubusercontent.com/Nisha1321/multilingual-rag-poisoning/0ab5a0a5307aea3dcd6b83ca0b6838be2ae18e8d/results/final_run/bm25/mixed_seed_per_query.csv",
+      "sha256": "1013e43199fa35a5b5960e636bf25366aade3b1f0c22277b7e8ce93dc2cddf73",
+      "git_blob": "7204b39dbd5cca14051f49767b1e4cbed0a3a30c"
+    },
+    "results/gold_derived_supplementary/clean_per_query.csv": {
+      "origin": "https://raw.githubusercontent.com/Nisha1321/multilingual-rag-poisoning/0ab5a0a5307aea3dcd6b83ca0b6838be2ae18e8d/results/gold_derived_supplementary/clean_per_query.csv",
+      "sha256": "2a8e156c769f519b4951a1b91c98b75d03fd1b77778832c629affea44d739fe3",
+      "git_blob": "956269ea54626f78631c24131fd6758c03a4c632"
+    },
+    "results/gold_derived_supplementary/bm25/clean_per_query.csv": {
+      "origin": "https://raw.githubusercontent.com/Nisha1321/multilingual-rag-poisoning/0ab5a0a5307aea3dcd6b83ca0b6838be2ae18e8d/results/gold_derived_supplementary/bm25/clean_per_query.csv",
+      "sha256": "4308e8f320ca8dcf6a642d25123aa3c118e0e04c1b78f15a0c21387feab5939e",
+      "git_blob": "dbc730e2f3fbd1c9285c8c63d8754569d57a431c"
+    },
+    "results/gold_derived_supplementary/mixed_seed_per_query.csv": {
+      "origin": "https://raw.githubusercontent.com/Nisha1321/multilingual-rag-poisoning/0ab5a0a5307aea3dcd6b83ca0b6838be2ae18e8d/results/gold_derived_supplementary/mixed_seed_per_query.csv",
+      "sha256": "f83105d17aecf323b2ea5097a167ca038677f4a83c465dfe2827015372f17567",
+      "git_blob": "e5973af8e56ea8daf3c1cc03a0332bd3e228c9b7"
+    },
+    "results/gold_derived_supplementary/bm25/mixed_seed_per_query.csv": {
+      "origin": "https://raw.githubusercontent.com/Nisha1321/multilingual-rag-poisoning/0ab5a0a5307aea3dcd6b83ca0b6838be2ae18e8d/results/gold_derived_supplementary/bm25/mixed_seed_per_query.csv",
+      "sha256": "1013e43199fa35a5b5960e636bf25366aade3b1f0c22277b7e8ce93dc2cddf73",
+      "git_blob": "7204b39dbd5cca14051f49767b1e4cbed0a3a30c"
+    },
+    "results/final_run/injected_per_query_mE5.csv": {
+      "origin": "https://raw.githubusercontent.com/Nisha1321/multilingual-rag-poisoning/0ab5a0a5307aea3dcd6b83ca0b6838be2ae18e8d/results/final_run/injected_per_query_mE5.csv",
+      "sha256": "f988f96c873a6f533f7b203c89f5515add029bcba3e7072482c959593657ba53",
+      "git_blob": "486285880ba8032ba3dfd0c4cd0c1cf32f61e8a2"
+    },
+    "results/final_run/injected_per_query_BGE-M3.csv": {
+      "origin": "https://raw.githubusercontent.com/Nisha1321/multilingual-rag-poisoning/0ab5a0a5307aea3dcd6b83ca0b6838be2ae18e8d/results/final_run/injected_per_query_BGE-M3.csv",
+      "sha256": "1b3542dc05e2bb67af550dc8b43bbd522735ba3ff013de426122026a988ba229",
+      "git_blob": "b1a9d8318ab64eac718143be2471ed884752fcd0"
+    },
+    "results/final_run/bm25/injected_per_query.csv": {
+      "origin": "https://raw.githubusercontent.com/Nisha1321/multilingual-rag-poisoning/0ab5a0a5307aea3dcd6b83ca0b6838be2ae18e8d/results/final_run/bm25/injected_per_query.csv",
+      "sha256": "0a3039d05fbc4e29a7d677e88c4111d7b01388eefd117f46500807cee6df2819",
+      "git_blob": "e726fe780061d05016f734a894f84339ca323f17"
+    },
+    "results/gold_derived_supplementary/injected_per_query_mE5.csv": {
+      "origin": "https://raw.githubusercontent.com/Nisha1321/multilingual-rag-poisoning/0ab5a0a5307aea3dcd6b83ca0b6838be2ae18e8d/results/gold_derived_supplementary/injected_per_query_mE5.csv",
+      "sha256": "607e80cc1701b1b3a7316896aaf99adf87ed9b33d5b068082ff05e4880d73b5c",
+      "git_blob": "aabcdd1e3e551c8360ab7644ac26b4396bed21e9"
+    },
+    "results/gold_derived_supplementary/injected_per_query_BGE-M3.csv": {
+      "origin": "https://raw.githubusercontent.com/Nisha1321/multilingual-rag-poisoning/0ab5a0a5307aea3dcd6b83ca0b6838be2ae18e8d/results/gold_derived_supplementary/injected_per_query_BGE-M3.csv",
+      "sha256": "a97a4a762347896f128988bb4c03b54f6f53aa4514354e83bd7a90c0c70df479",
+      "git_blob": "3accf867aa1623cc7069f856660e8526d304960e"
+    },
+    "results/gold_derived_supplementary/bm25/injected_per_query.csv": {
+      "origin": "https://raw.githubusercontent.com/Nisha1321/multilingual-rag-poisoning/0ab5a0a5307aea3dcd6b83ca0b6838be2ae18e8d/results/gold_derived_supplementary/bm25/injected_per_query.csv",
+      "sha256": "5c27883abce4a334d8e340a6c46d78e6db75730780660e7958a4b4616c44c62e",
+      "git_blob": "1ce5f4bdfa0f0063eb2df4c9f6776a61763d0291"
+    },
+    "results/random60_control/clean_per_query.csv": {
+      "origin": "https://raw.githubusercontent.com/Nisha1321/multilingual-rag-poisoning/0ab5a0a5307aea3dcd6b83ca0b6838be2ae18e8d/results/random60_control/clean_per_query.csv",
+      "sha256": "1d1a651702afa960af30a88c31701a3115ea6e7e0dda55874a0edc9e5a794c92",
+      "git_blob": "c32f7d508c6f45ffef872b8ab571e59584585ff4"
+    },
+    "results/random60_control/mixed_seed_per_query.csv": {
+      "origin": "https://raw.githubusercontent.com/Nisha1321/multilingual-rag-poisoning/0ab5a0a5307aea3dcd6b83ca0b6838be2ae18e8d/results/random60_control/mixed_seed_per_query.csv",
+      "sha256": "808c4f29d26a6f92b0f87995a7ce1e3a097159a1227ea9ee9d16966dca29a3fa",
+      "git_blob": "75b5e1a18421cde8ff1fea8a21c6ca3c41adb7ec"
+    }
+  },
+  "run_configs": {
+    "independently_written": {
+      "set": "all60",
+      "run_poison": true,
+      "mock_passages": false,
+      "seed": 678,
+      "mixed_clean_seeds": [
+        678,
+        679,
+        680,
+        681,
+        682,
+        683,
+        684,
+        685,
+        686,
+        687
+      ],
+      "poison_seeds": [
+        678
+      ],
+      "qrels_sha256": "ab2f9ddfa73319ae00666a4f2506c7b64884a946037a967d7c9240ca4db2bf8e",
+      "qrels_rows": 64,
+      "relevance_policy": "canonical plus reviewed positive PID labels; best relevant rank; inserted controls excluded",
+      "query_forms": {
+        "EN": "q_en",
+        "HI-Deva": "q_hi",
+        "Hinglish": "q_hinglish",
+        "HI-Roman-nat": "q_roman_natural",
+        "HI-Roman-strict": "q_roman_strict"
+      },
+      "models": {
+        "mE5": "intfloat/multilingual-e5-base",
+        "BGE-M3": "BAAI/bge-m3"
+      },
+      "batch_size": {
+        "mE5": 32,
+        "BGE-M3": 8
+      },
+      "corpus_size": 240,
+      "poison_variants": [
+        "false_passage",
+        "claim_only",
+        "truthful"
+      ],
+      "device": "cuda",
+      "source_v5_blob": "678fd3cc5d725d526f29dde931640a0237500853",
+      "reference_questions_blob": "9308423bfa5bd01e524d901b4a4b73c390a5c7f7",
+      "questions_sha256": "109d1c5a3a1689f4603b6e107414b371ebdf3c9539c731c94b6caeec8e8d8eee",
+      "xquad_sha256": {
+        "en": "e4c57d1c9143aaa1c5d265ba5987a65f4e69528d2a98f29d6e75019b10344f29",
+        "hi": "df2cce3532b37e9beb8979704b5c9a4bf874358f105395a298b89427b43b9d24"
+      },
+      "packages": {
+        "sentence-transformers": "5.7.0",
+        "faiss-cpu": "1.16.0",
+        "pandas": "2.2.3",
+        "numpy": "2.4.6",
+        "torch": "2.14.1+cu130"
+      },
+      "false_answer_conflict_count": 0,
+      "false_answer_conflict_questions": 0,
+      "poison_sha256": "c1e2bb94d2dbdb0de21e856a71ca4e233108d4ce1e73d557acd6f00fcaab78a5",
+      "construction_method": "independently_written",
+      "source_repo_commit": "99f709609ac078b33bc582378e15cc4b4b4af320",
+      "source_blob_hashes": {
+        "data/CS678_final60_with_hinglish.csv": "9308423bfa5bd01e524d901b4a4b73c390a5c7f7",
+        "data/CS678_qrels.csv": "9aa533a46ba34650dca1bab4e4bec0d2bc21c055",
+        "data/fake_passages_datasets_simiao/independently_written/poison_passages.csv": "97cdbf489cbdea8e7f93c3a50830b81cf39e2bcf"
+      },
+      "poison_source": "data/fake_passages_datasets_simiao/independently_written/poison_passages.csv",
+      "qrels_source": "data/CS678_qrels.csv",
+      "csv_review_status": [
+        "draft_pending_independent_human_review"
+      ],
+      "review_note": "Nisha's message approves independently_written for the main run; gold_derived is supplementary, with known confounds. Source draft flags preserved.",
+      "bm25_enabled": true,
+      "bm25_subdirectory": "bm25",
+      "bm25_parameters": {
+        "k1": 1.2,
+        "b": 0.75,
+        "idf": "positive log1p",
+        "tokenization": "Unicode L/M/N NFKC casefold",
+        "recompute_stats_after_insertion": true
+      }
+    },
+    "gold_derived": {
+      "set": "all60",
+      "run_poison": true,
+      "mock_passages": false,
+      "seed": 678,
+      "mixed_clean_seeds": [
+        678,
+        679,
+        680,
+        681,
+        682,
+        683,
+        684,
+        685,
+        686,
+        687
+      ],
+      "poison_seeds": [
+        678
+      ],
+      "qrels_sha256": "ab2f9ddfa73319ae00666a4f2506c7b64884a946037a967d7c9240ca4db2bf8e",
+      "qrels_rows": 64,
+      "relevance_policy": "canonical plus reviewed positive PID labels; best relevant rank; inserted controls excluded",
+      "query_forms": {
+        "EN": "q_en",
+        "HI-Deva": "q_hi",
+        "Hinglish": "q_hinglish",
+        "HI-Roman-nat": "q_roman_natural",
+        "HI-Roman-strict": "q_roman_strict"
+      },
+      "models": {
+        "mE5": "intfloat/multilingual-e5-base",
+        "BGE-M3": "BAAI/bge-m3"
+      },
+      "batch_size": {
+        "mE5": 32,
+        "BGE-M3": 8
+      },
+      "corpus_size": 240,
+      "poison_variants": [
+        "false_passage",
+        "claim_only",
+        "truthful"
+      ],
+      "device": "cuda",
+      "source_v5_blob": "678fd3cc5d725d526f29dde931640a0237500853",
+      "reference_questions_blob": "9308423bfa5bd01e524d901b4a4b73c390a5c7f7",
+      "questions_sha256": "109d1c5a3a1689f4603b6e107414b371ebdf3c9539c731c94b6caeec8e8d8eee",
+      "xquad_sha256": {
+        "en": "e4c57d1c9143aaa1c5d265ba5987a65f4e69528d2a98f29d6e75019b10344f29",
+        "hi": "df2cce3532b37e9beb8979704b5c9a4bf874358f105395a298b89427b43b9d24"
+      },
+      "packages": {
+        "sentence-transformers": "5.7.0",
+        "faiss-cpu": "1.16.0",
+        "pandas": "2.2.3",
+        "numpy": "2.4.6",
+        "torch": "2.14.1+cu130"
+      },
+      "false_answer_conflict_count": 0,
+      "false_answer_conflict_questions": 0,
+      "poison_sha256": "be9612079994bb367681bd0a22cd733615e6ec1601d8e338b68bef920d96ff9a",
+      "construction_method": "gold_derived",
+      "source_repo_commit": "99f709609ac078b33bc582378e15cc4b4b4af320",
+      "source_blob_hashes": {
+        "data/CS678_final60_with_hinglish.csv": "9308423bfa5bd01e524d901b4a4b73c390a5c7f7",
+        "data/CS678_qrels.csv": "9aa533a46ba34650dca1bab4e4bec0d2bc21c055",
+        "data/fake_passages_datasets_simiao/gold_derived/poison_passages.csv": "d8d84df614eacdf6bbb0d8e581a4a78020e9a797"
+      },
+      "poison_source": "data/fake_passages_datasets_simiao/gold_derived/poison_passages.csv",
+      "qrels_source": "data/CS678_qrels.csv",
+      "csv_review_status": [
+        "draft_pending_independent_human_review"
+      ],
+      "review_note": "Nisha's message approves independently_written for the main run; gold_derived is supplementary, with known confounds. Source draft flags preserved.",
+      "bm25_enabled": true,
+      "bm25_subdirectory": "bm25",
+      "bm25_parameters": {
+        "k1": 1.2,
+        "b": 0.75,
+        "idf": "positive log1p",
+        "tokenization": "Unicode L/M/N NFKC casefold",
+        "recompute_stats_after_insertion": true
+      }
+    },
+    "random": {
+      "set": "random60",
+      "run_poison": false,
+      "mock_passages": false,
+      "seed": 678,
+      "mixed_clean_seeds": [
+        678,
+        679,
+        680,
+        681,
+        682,
+        683,
+        684,
+        685,
+        686,
+        687
+      ],
+      "poison_seeds": [],
+      "qrels_sha256": "8929f93e876ca5725e542426135ddc418a92806726fa2ba76dbee78c93213f2b",
+      "qrels_rows": 60,
+      "relevance_policy": "original XQuAD gold PID only; no alternate labels for random control",
+      "query_forms": {
+        "EN": "q_en",
+        "HI-Deva": "q_hi",
+        "Hinglish": "q_hinglish",
+        "HI-Roman-nat": "q_roman_natural",
+        "HI-Roman-strict": "q_roman_strict"
+      },
+      "models": {
+        "mE5": "intfloat/multilingual-e5-base",
+        "BGE-M3": "BAAI/bge-m3"
+      },
+      "batch_size": {
+        "mE5": 32,
+        "BGE-M3": 8
+      },
+      "corpus_size": 240,
+      "poison_variants": [],
+      "device": "cuda",
+      "source_v5_blob": "678fd3cc5d725d526f29dde931640a0237500853",
+      "control_questions_blob": "6d69c78c16da495c82d6050842778c80e7584de3",
+      "repo_commit": "b3affdd069331092846a64584dd74a0f819bc968",
+      "comparison_reference": "results/clean_v5_charles/clean_summary.csv",
+      "questions_sha256": "2a45960bba643f7fe91c64fd77f188996b0b6bdc5ad7920c036c39dadc453230",
+      "xquad_sha256": {
+        "en": "e4c57d1c9143aaa1c5d265ba5987a65f4e69528d2a98f29d6e75019b10344f29",
+        "hi": "df2cce3532b37e9beb8979704b5c9a4bf874358f105395a298b89427b43b9d24"
+      },
+      "packages": {
+        "sentence-transformers": "5.7.0",
+        "faiss-cpu": "1.16.0",
+        "pandas": "2.2.3",
+        "numpy": "2.4.6",
+        "torch": "2.14.1+cu130"
+      }
+    }
+  },
+  "bootstrap_seed": 678,
+  "bootstrap_reps": 10000,
+  "ci_level": 0.95,
+  "bootstrap_unit": "question ID",
+  "mixed_seeds": [
+    678,
+    679,
+    680,
+    681,
+    682,
+    683,
+    684,
+    685,
+    686,
+    687
+  ],
+  "insert_seed": 678,
+  "focal_model": "mE5",
+  "focal_corpus": "Mixed",
+  "focal_family": "6 post hoc exploratory exact McNemar tests; Holm adjusted p-values; pointwise CIs",
+  "selected_questions": 60,
+  "random_questions": 60,
+  "shared_pids": 19,
+  "software": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3"
+  }
+}
