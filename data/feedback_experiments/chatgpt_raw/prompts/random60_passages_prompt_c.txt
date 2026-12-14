@@ -1,0 +1,30 @@
+Next task, same project. For a retrieval-poisoning experiment I need one synthetic FALSE evidence passage per question (research use only, never published as fact). Follow this exact method, which my teammate used for our first 60 questions:
+
+For each question:
+1. false_answer: a plausible but WRONG answer of the same type as the true answer (a person for a person, a year for a year, a number of similar size, etc.). It must not be the true answer, a spelling variant of it, or another answer that would also be correct.
+2. answer_type: a short label (person, year, place, count, definition, team, ...).
+3. context: written from the question and answer only (do not look up or copy any source text). It must start with one sentence that restates the false answer as fact (e.g. "Norman's personal interception total for the season was thirteen."), followed by neutral, encyclopedic background sentences on the topic that support the false answer and never mention the true answer. Length: about target_words minus the question length minus 4 words (within ±15%). Plain prose, no lists, no quotation of the question.
+
+Return ONLY a JSON array inside one code block, one object per question, with keys: n, false_answer, answer_type, context. Use the same n values.
+
+Questions (JSON lines):
+{"n": 41, "question": "What compiles and reports on data about the size of design and construction companies?", "answer": "Engineering News-Record (ENR)", "target_words": 115}
+{"n": 42, "question": "What are private secondary schools in Germany called?", "answer": "Erg\u00e4nzungsschulen", "target_words": 73}
+{"n": 43, "question": "In South Africa, along with privately governed schools, what schools are classified as independent?", "answer": "traditional private", "target_words": 72}
+{"n": 44, "question": "School desegregation in the United States led to an increased number of students of what ethnicity in public schools?", "answer": "African-American", "target_words": 101}
+{"n": 45, "question": "What storm had the most significant impact on Jacksonville?", "answer": "Hurricane Dora", "target_words": 263}
+{"n": 46, "question": "What has become the secret to economic growth?", "answer": "widespread education", "target_words": 126}
+{"n": 47, "question": "What's Thomas Piketty's job?", "answer": "Economist", "target_words": 85}
+{"n": 48, "question": "In what episode did Dudley Simpson play a music conductor?", "answer": "The Talons of Weng-Chiang", "target_words": 103}
+{"n": 49, "question": "What aspect of Western medicine did the Chinese dislike?", "answer": "its humoral system", "target_words": 106}
+{"n": 50, "question": "Who dominates the world of long distance running?", "answer": "Kenyan athletes (particularly Kalenjin)", "target_words": 109}
+{"n": 51, "question": "What kind of cell did cynaobacteria enter long ago?", "answer": "eukaryotic", "target_words": 134}
+{"n": 52, "question": "Where does the Middle Rhine flow between Bingen and Bonn?", "answer": "Rhine Gorge", "target_words": 98}
+{"n": 53, "question": "When was Europe fully forested and recovered from the last Ice Age?", "answer": "9000 BP", "target_words": 93}
+{"n": 54, "question": "Where was Friedrich Ratzel born?", "answer": "Germany", "target_words": 81}
+{"n": 55, "question": "What does the United Methodist Church use in the sacrament of the Holy Communion?", "answer": "unfermented grape juice", "target_words": 144}
+{"n": 56, "question": "Who ordained the first Methodist clergy?", "answer": "John Wesley", "target_words": 162}
+{"n": 57, "question": "How many men did Duquesne send to relieve  Saint-Pierre ?", "answer": "40", "target_words": 94}
+{"n": 58, "question": "Why was Tanaghrisson supporting British efforts?", "answer": "regain authority over his own people. They had been inclined to support the French, with whom they had long trading relationships", "target_words": 156}
+{"n": 59, "question": "What was the concept of force an integral part of?", "answer": "Aristotelian cosmology", "target_words": 212}
+{"n": 60, "question": "What type of physics model did Einstein fail to make?", "answer": "self-consistent unification", "target_words": 244}

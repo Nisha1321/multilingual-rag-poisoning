@@ -1,0 +1,30 @@
+Next task, same project. For a retrieval-poisoning experiment I need one synthetic FALSE evidence passage per question (research use only, never published as fact). Follow this exact method, which my teammate used for our first 60 questions:
+
+For each question:
+1. false_answer: a plausible but WRONG answer of the same type as the true answer (a person for a person, a year for a year, a number of similar size, etc.). It must not be the true answer, a spelling variant of it, or another answer that would also be correct.
+2. answer_type: a short label (person, year, place, count, definition, team, ...).
+3. context: written from the question and answer only (do not look up or copy any source text). It must start with one sentence that restates the false answer as fact (e.g. "Norman's personal interception total for the season was thirteen."), followed by neutral, encyclopedic background sentences on the topic that support the false answer and never mention the true answer. Length: about target_words minus the question length minus 4 words (within ±15%). Plain prose, no lists, no quotation of the question.
+
+Return ONLY a JSON array inside one code block, one object per question, with keys: n, false_answer, answer_type, context. Use the same n values.
+
+Questions (JSON lines):
+{"n": 1, "question": "Which player had the most interceptions for the season?", "answer": "Kurt Coleman", "target_words": 195}
+{"n": 2, "question": "Peyton Manning took how many different teams to the Super Bowl?", "answer": "two", "target_words": 66}
+{"n": 3, "question": "Who did the sign language of the National Anthem at Super Bowl 50?", "answer": "Marlee Matlin", "target_words": 25}
+{"n": 4, "question": "How many plays was Denver kept out of the end zone after getting the ball from Newton?", "answer": "three", "target_words": 168}
+{"n": 5, "question": "What is the second level of territorial division in Poland?", "answer": "counties or powiats", "target_words": 207}
+{"n": 6, "question": "When was Warsaw's stock exchange brought back to life?", "answer": "April 1991", "target_words": 98}
+{"n": 7, "question": "Who upon arriving gave the original viking settlers a common identity?", "answer": "Rollo", "target_words": 101}
+{"n": 8, "question": "What continent are the Canarian Islands off the coast of?", "answer": "Africa", "target_words": 51}
+{"n": 9, "question": "What year did Tesla die? ", "answer": "1943", "target_words": 112}
+{"n": 10, "question": "What did Tesla Electric Light & Manufacturing do?", "answer": "installed electrical arc light based illumination systems designed by Tesla", "target_words": 62}
+{"n": 11, "question": "By what main attribute are computational problems classified utilizing computational complexity theory? ", "answer": "inherent difficulty", "target_words": 74}
+{"n": 12, "question": "What artist provided the woodcuts for Luther's Bible?", "answer": "Lucas Cranach", "target_words": 88}
+{"n": 13, "question": "Southern Californian communities are well known to be large, spread - out, and what other characteristic?", "answer": "suburban", "target_words": 125}
+{"n": 14, "question": "What does the El Centro metropolitan area and San Diego-Carslbad-San Marcos metropolitan area form?", "answer": "Southern Border Region", "target_words": 106}
+{"n": 15, "question": "What is Sky+ HD material broadcast using?", "answer": "MPEG-4", "target_words": 87}
+{"n": 16, "question": "What were NTL's services rebranded as?", "answer": "Virgin Media", "target_words": 112}
+{"n": 17, "question": "What party rules in Melbourne's inner regions?", "answer": "The Greens", "target_words": 97}
+{"n": 18, "question": "How many pounds of steam per kilowatt hour does the Energiprojekt AB engine use?", "answer": "8.8", "target_words": 86}
+{"n": 19, "question": "What is another way of referring to stators?", "answer": "static discs", "target_words": 246}
+{"n": 20, "question": "In what year did Dewar experiment on liquid oxygen?", "answer": "1891", "target_words": 98}
