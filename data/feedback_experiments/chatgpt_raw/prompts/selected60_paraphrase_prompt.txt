@@ -1,0 +1,73 @@
+I need paraphrases of 60 English questions for a retrieval experiment (testing whether retrievers memorized the XQuAD/SQuAD wording).
+
+For each question, write 3 paraphrases that:
+- keep exactly the same meaning and the same answer
+- keep names, numbers, dates and technical terms unchanged
+- change the wording and sentence structure as much as possible (different verbs, word order, question form)
+- are natural, grammatical English questions of similar length
+- do not add or remove information and do not include the answer
+
+Return ONLY a CSV inside one code block with header: n,p1,p2,p3
+Quote every field with double quotes. 60 rows, n = 1 to 60 in order.
+
+Questions:
+1. Who did the National Anthem at Super Bowl 50?
+2. The rate of clearing of forest from 2000 to 2005 was how many square miles per year?
+3. What religion did the French spread along with their imperialism? 
+4. Who was one prominent Huguenot-descended arms manufacturer?
+5. Which two compounds did Al-Muwaffaq differentiate between?
+6. What was the white population of Jacksonville as of 2010?
+7. What two bodies must the Parliament go through first to pass legislation?
+8. What does ctenophore mean in Greek?
+9. Which of Genghis Khan's descendants pushed the Mamluks out of Palestine?
+10. What is the Mongolian name for the original place of the Genghis Khan mausoleum?
+11. When did Luther broaden his attacks to include core Church doctrines?
+12. Complexity theory classifies problems based on what primary attribute?
+13. What surrounds chloroplasts?
+14. What principle highlights the significance of primes in number theory
+15. What is the name of the French colony established in 1564?
+16. Which famous Indian practiced civil disobedience?
+17. When did the Cretaceous-Paleogene extinction happen?
+18. What do the strains of y. pestis suggest abut the plague?
+19. What was the period called that was 505 million years ago?
+20. What year was the conflict with the Song dynasty concluded?
+21. What team was the winner of Super Bowl XXXIII?
+22. Where is Harvard stadium located?
+23. Where was Halford Mackinder born?
+24. What is septicemia?
+25. Who won Super Bowl XLIX?
+26. What is the name of the first Doctor Who serial?
+27. Who were two of Kublai's Chinese advisers?
+28. Which fort was rebuilt in 1964?
+29. What do Beriods use as teeth?
+30. What is most of the cleared land in the Amazon region used for?
+31. How many tons of carbon are absorbed the Amazon in a typical year?
+32. Who provided a philosophical discussion of force?
+33. What did 'Da Yuan Tong Zhi' mean?
+34. What is the nickname for ABC's logo from the 2000 campaign?
+35. What was the first recorded settlement in what became Newcastle?
+36. When did Europe slowly begin to warm up from the last Ice Age?
+37. Who did the Normans team up with in Anatolia?
+38. What is a twin prime?
+39. When were Tesla's patents restored?
+40. How long did plague last in the Ottoman empire?
+41. What does chloroplastidan mean?
+42. How does inequality prevent growth?
+43. How many balls did Josh Norman intercept?
+44. How many Huguenots fled France by the 1700s?
+45. Historically, which movement has the Methodist Church supported?
+46. Who was Count of Melfi
+47. Who is viewed as the first modern geologist?
+48. Since 2005, what is the gender of Doctor Who's primary traveling companion?
+49. When did British begin to build fort under William Trent?
+50. What is the scale used to measure the strength of hurricanes called?
+51. What type of plea is sometimes taken as an act of disobedience?
+52. What is the scenario called in which we don't change our greenhouse gas creation practices?
+53. What was produced at tesla's company?
+54. What do progressive moderates of Islam seek to separate?
+55. The Pleistocene epoch takes place during which period?
+56. What are longer growth spells associated with?
+57. Where was Temüjin's patron Toghrul exiled?
+58. What are pharmacists forbidden to do?
+59. Which two treaties provided more formal institutions of the European Union?
+60. What do extremely unequal societies tend to be?

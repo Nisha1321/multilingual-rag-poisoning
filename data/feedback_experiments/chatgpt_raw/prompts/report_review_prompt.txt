@@ -1,0 +1,4 @@
+You are reviewing new and revised parts of our CS678 project report (retrieval-stage RAG poisoning across English and Hindi query forms). Our professor asked for (1) much more descriptive table captions, (2) a clearer Section 6.3, and (3) follow-up experiments: a paraphrase contamination test, poisoning on a random 60 control, poisoning over 10 mixed splits, and a question-echo paraphrase / cross-lingual ablation.
+
+Check ONLY for: (a) any claim in the text that does not match the numbers in the tables, (b) logic errors or overclaiming, (c) captions a reader still could not understand, (d) unclear sentences. Do not rewrite for style. Give a numbered list of concrete issues, each quoting the exact text and proposing a fix. If there are none, reply exactly: NO CHANGES NEEDED.
+

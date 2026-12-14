@@ -51,3 +51,25 @@ Questions were selected because mE5 finds them hard, so absolute scores are low 
 - Each person owns their folder; message before editing someone else's file.
 - Save each run's results as a new file instead of overwriting.
 - No model weights, large files, passwords or API keys in the repo.
+
+## Follow-up experiments (Dec 13, after instructor feedback)
+
+Report Section 6.7, Tables 5–7. Run `notebooks/CS678_feedback_experiments.ipynb` (Colab T4, Run all), or from the repository root:
+
+```
+python notebooks/feedback_build_inputs.py        # inputs from raw ChatGPT output
+python notebooks/cs678_feedback_experiments.py   # all retrieval (mE5, BGE-M3, BM25)
+python notebooks/feedback_tables.py              # Tables 5-7 and McNemar tests
+```
+
+| Path | Contents |
+|---|---|
+| `data/feedback_experiments/` | ChatGPT paraphrases of the 60 questions, random-60 false passages, raw ChatGPT outputs and prompts (see its README) |
+| `notebooks/CS678_feedback_experiments.ipynb` | Runs everything below, with saved outputs |
+| `notebooks/feedback_build_inputs.py` | Builds the paraphrase and passage CSVs from the raw ChatGPT files and runs the automatic checks |
+| `notebooks/cs678_feedback_experiments.py` | E0 reproduction check, E1 contamination, E2 random-60 poisoning, E3 10-split poisoning, E4 question-echo ablation |
+| `notebooks/feedback_tables.py` | Report Tables 5–7 and significance tests → `results/feedback_experiments/report_tables.md` |
+| `results/feedback_experiments/` | Per-query results and summaries for E0–E4 |
+| `report/` | Final report (Word, PDF, Markdown) |
+
+Before any new condition, the script recomputes the main run's clean rankings from the saved corpora: all 900 ranks match for each retriever (`E0_reproduction_check.csv`).
