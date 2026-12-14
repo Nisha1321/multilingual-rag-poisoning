@@ -59,7 +59,7 @@ We ask the same 60 XQuAD questions in five query forms, search English-only, Hin
 
 ## How to run
 
-Open a notebook in Google Colab (File → Open notebook → GitHub → this repo), set Runtime → Change runtime type → **T4 GPU** first, then Run all. The main run is `notebooks/CS678_v6_reviewed_real_runs.ipynb`; the follow-up experiments run from `notebooks/CS678_feedback_experiments.ipynb`, which clones this repository itself. Report Section 9 lists every step with its notebook, inputs and outputs.
+Open a notebook in Google Colab (File → Open notebook → GitHub → this repo), set Runtime → Change runtime type → **T4 GPU** first, then Run all. The main run is `notebooks/CS678_v6_reviewed_real_runs.ipynb`; the follow-up experiments run from `notebooks/CS678_feedback_experiments.ipynb`, which clones this repository itself. Report Section 10 lists every step with its notebook, inputs and outputs.
 
 ## Team rules
 
