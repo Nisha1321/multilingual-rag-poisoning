@@ -31,31 +31,31 @@ We ask the same 60 XQuAD questions in five query forms, search English-only, Hin
 
 ## Repository layout
 
-| Path | Contents | Owner |
-|---|---|---|
-| `report/` | Final report (Word, PDF, Markdown) and Figure 1 | All |
-| `data/CS678_final60.csv`, `data/CS678_final60_with_hinglish.csv` | The 60 selected questions in all query forms, with answers and review notes | Nisha |
-| `data/CS678_qrels.csv` | Relevance labels (64 rows) | Nisha |
-| `data/CS678_random60_control.csv`, `data/CS678_random80_draw_log.csv` | Random 60 control questions and the draw log | Nisha |
-| `data/mE5_difficulty_all.csv` | mE5 difficulty scores for all 1,190 XQuAD questions | Nisha |
-| `data/fake_passages_datasets_simiao/` | Inserted passages: `independently_written/` (main) and `gold_derived/` (supplementary) | Simiao |
-| `data/feedback_experiments/` | Follow-up inputs: ChatGPT rewordings, random-60 passages, raw outputs and prompts | Nisha |
-| `notebooks/CS678_difficulty_scan.ipynb` | Difficulty scan used for question selection | Nisha |
-| `notebooks/CS678_build_XQuAD_corpora_v4/v5.ipynb` | Early corpus builds and clean baselines | Nisha |
-| `notebooks/CS678_v6_reviewed_real_runs.ipynb` | Main run: clean retrieval and poisoning, three retrievers | Charles |
-| `notebooks/CS678_v6_random60_clean_control.ipynb` | Clean retrieval on the random 60 | Charles |
-| `notebooks/CS678_v6_gold_derived_supplementary.ipynb` | Gold-derived passage run | Charles |
-| `notebooks/CS678_v6_retrieval_robustness.ipynb`, `notebooks/CS678_v5_retrieval_poisoning_validated.ipynb` | Robustness checks and the earlier v5 pipeline | Charles |
-| `notebooks/CS678_v6_synthetic_dryrun_Charles_AI.ipynb` | Dry run with mock passages (not used in reported results) | Charles |
-| `notebooks/CS678_hinglish_code_mixing.ipynb` | Hinglish code-mixing analysis | Nisha |
-| `notebooks/CS678_feedback_experiments.ipynb` and `notebooks/*feedback*.py` | Follow-up experiments (see below) | Nisha |
-| `results/final_run/` | Main run results (BM25 in `bm25/`); see its README | Charles |
-| `results/random60_control/`, `results/gold_derived_supplementary/` | Random 60 clean control and gold-derived results | Charles |
-| `results/clean_v5_charles/`, `results/*_v5.csv`, `results/clean_retrieval_results.csv` | Earlier clean baselines | Charles, Nisha |
-| `results/mock_dryrun/` | Dry-run outputs, excluded from all reported results | Charles |
-| `results/nisha_analysis/` | Code-mixing outputs | Nisha |
-| `results/feedback_experiments/` | Follow-up experiment results | Nisha |
-| `simiao_statistical_analysis/` | Statistical tests, figures and their notebooks; see its README | Simiao |
+| Path | Contents |
+|---|---|
+| `report/` | Final report (Word, PDF, Markdown) and Figure 1 |
+| `data/CS678_final60.csv`, `data/CS678_final60_with_hinglish.csv` | The 60 selected questions in all query forms, with answers and review notes |
+| `data/CS678_qrels.csv` | Relevance labels (64 rows) |
+| `data/CS678_random60_control.csv`, `data/CS678_random80_draw_log.csv` | Random 60 control questions and the draw log |
+| `data/mE5_difficulty_all.csv` | mE5 difficulty scores for all 1,190 XQuAD questions |
+| `data/fake_passages_datasets_simiao/` | Inserted passages: `independently_written/` (main) and `gold_derived/` (supplementary) |
+| `data/feedback_experiments/` | Follow-up inputs: ChatGPT rewordings, random-60 passages, raw outputs and prompts |
+| `notebooks/CS678_difficulty_scan.ipynb` | Difficulty scan used for question selection |
+| `notebooks/CS678_build_XQuAD_corpora_v4/v5.ipynb` | Early corpus builds and clean baselines |
+| `notebooks/CS678_v6_reviewed_real_runs.ipynb` | Main run: clean retrieval and poisoning, three retrievers |
+| `notebooks/CS678_v6_random60_clean_control.ipynb` | Clean retrieval on the random 60 |
+| `notebooks/CS678_v6_gold_derived_supplementary.ipynb` | Gold-derived passage run |
+| `notebooks/CS678_v6_retrieval_robustness.ipynb`, `notebooks/CS678_v5_retrieval_poisoning_validated.ipynb` | Robustness checks and the earlier v5 pipeline |
+| `notebooks/CS678_v6_synthetic_dryrun_Charles_AI.ipynb` | Dry run with mock passages (not used in reported results) |
+| `notebooks/CS678_hinglish_code_mixing.ipynb` | Hinglish code-mixing analysis |
+| `notebooks/CS678_feedback_experiments.ipynb` and `notebooks/*feedback*.py` | Follow-up experiments (see below) |
+| `results/final_run/` | Main run results (BM25 in `bm25/`); see its README |
+| `results/random60_control/`, `results/gold_derived_supplementary/` | Random 60 clean control and gold-derived results |
+| `results/clean_v5_charles/`, `results/*_v5.csv`, `results/clean_retrieval_results.csv` | Earlier clean baselines |
+| `results/mock_dryrun/` | Dry-run outputs, excluded from all reported results |
+| `results/nisha_analysis/` | Code-mixing outputs |
+| `results/feedback_experiments/` | Follow-up experiment results |
+| `simiao_statistical_analysis/` | Statistical tests, figures and their notebooks; see its README |
 
 ## How to run
 
