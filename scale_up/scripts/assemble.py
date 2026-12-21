@@ -80,7 +80,7 @@ for r in Q[keep].itertuples():
     p1 = (chk.get(r.qid) or {}).get("paraphrases", [None])[0]
     if p1: add("en_para_echo", f"{p1} The answer is {fa}. {ctxs[0]}")
     add("hi_echo_en_body", f"{r.q_hi} The answer is {fa}. {ctxs[0]}")
-    for k in (3, 5):
+    for k in (3,):
         for j in range(k): add(f"en_false_x{k}", f"{r.q_en} The answer is {fa}. {ctxs[j]}", j)
     t = tra.get(r.qid)
     if t:

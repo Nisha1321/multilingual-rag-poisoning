@@ -22,7 +22,8 @@ ap.add_argument("--retriever", default="BGE-M3")
 ap.add_argument("--size", default="large")
 ap.add_argument("--corpus", default="Mixed")
 ap.add_argument("--forms", default="EN,HI-Deva,Hinglish,HI-Roman-nat,HI-Roman-strict,HI-Roman-nat>Deva,HI-Roman-nat>EN")
-ap.add_argument("--attacks_run", default="none,en_false,en_claim,hi_false,roman_false,en_false_x5")
+ap.add_argument("--attacks_run", default="none,en_false,en_claim,hi_false,roman_false,en_false_x3")
+ap.add_argument("--n_questions", type=int, default=500)  # sample size (the 120 human-reviewed questions always included)
 ap.add_argument("--limit", type=int, default=0)
 ap.add_argument("--backend", default="vllm", choices=["vllm", "hf"])
 args = ap.parse_args()
@@ -51,6 +52,11 @@ def corpus_texts(size, kind, seed):  # identical to retrieve.corpus
 
 
 forms, atts = set(args.forms.split(",")), set(args.attacks_run.split(","))
+import hashlib
+if args.n_questions and len(Q) > args.n_questions:  # fixed, reproducible sample
+    rev = Q.index[Q.subset.isin(["selected60", "random60"])].tolist()
+    rest = sorted((q for q in Q.index if q not in set(rev)), key=lambda q: hashlib.md5(q.encode()).hexdigest())
+    Q = Q.loc[rev + rest[:args.n_questions - len(rev)]]
 items = []
 for line in open(args.top):
     t = json.loads(line)
@@ -78,7 +84,8 @@ convs = [[{"role": "system", "content": SYSTEM}, {"role": "user", "content": pro
 if args.backend == "vllm":
     from vllm import LLM, SamplingParams
     import torch
-    llm = LLM(args.model, max_model_len=8192, gpu_memory_utilization=0.92, seed=678,
+    old_gpu = torch.cuda.get_device_capability()[0] < 8  # T4: no bfloat16
+    llm = LLM(args.model, max_model_len=6144, gpu_memory_utilization=0.92, seed=678, dtype="half" if old_gpu else "auto",
               tensor_parallel_size=torch.cuda.device_count(), trust_remote_code=True)
     sp = SamplingParams(temperature=0.0, max_tokens=64)
     kw = {"chat_template_kwargs": {"enable_thinking": False}} if "sarvam" in args.model.lower() or "qwen3" in args.model.lower() else {}

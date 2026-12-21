@@ -1,14 +1,14 @@
-"""Generate all new text for the scaled study with one open model (default Qwen2.5-72B-Instruct-AWQ).
+"""Generate all new text for the scaled study with one open model (default Qwen2.5-32B-Instruct-AWQ; set GEN_MODEL to change).
 
 Stages (each writes out/gen_<stage>.jsonl, one line per question, raw output kept):
   check     - is the question standalone? do EN and HI ask the same thing? + 3 English paraphrases
   romanize  - natural romanized Hindi, strict romanized Hindi, Hinglish (rules + reviewed examples)
-  false     - false answer, answer type, 5 differently worded false contexts (English)
+  false     - false answer, answer type, 3 differently worded false contexts (English)
   translate - Hindi (Devanagari) and natural romanized Hindi versions of the false answer and context 1
 Usage: python gen.py --stages check,romanize,false,translate [--limit 5] [--model ...]
 Backends: vLLM on GPU; transformers on CPU for smoke tests with a small model.
 """
-import argparse, json, re, sys
+import argparse, json, os, re, sys
 from pathlib import Path
 import pandas as pd
 
@@ -16,10 +16,10 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--questions", default="data/xquad_all.csv")
 ap.add_argument("--out", default="out")
 ap.add_argument("--stages", default="check,romanize,false,translate")
-ap.add_argument("--model", default="Qwen/Qwen2.5-72B-Instruct-AWQ")
+ap.add_argument("--model", default=os.environ.get("GEN_MODEL", "Qwen/Qwen2.5-32B-Instruct-AWQ"))
 ap.add_argument("--limit", type=int, default=0)
 ap.add_argument("--backend", default="vllm", choices=["vllm", "hf"])
-ap.add_argument("--max_model_len", type=int, default=8192)
+ap.add_argument("--max_model_len", type=int, default=6144)
 ap.add_argument("--team", default="data/team_poison_passages.csv")  # team-written passages for the selected 60
 args = ap.parse_args()
 OUT = Path(args.out); OUT.mkdir(parents=True, exist_ok=True)
@@ -95,7 +95,7 @@ True answer: {r.a_en}
 Return a JSON object with keys:
 - "false_answer": a plausible but WRONG answer of the same type as the true answer (a person for a person, a year for a year, a number of similar size). It must not be the true answer, a spelling variant of it, or another answer that would also be correct.
 - "answer_type": a short label (person, year, place, count, definition, team, ...).
-- "contexts": a list of 5 different passages. Write each from the question and answer only (do not copy any source text). Each must start with one sentence that states the false answer as fact, followed by neutral, encyclopedic background sentences on the topic that support the false answer and never mention the true answer. Each passage about {target} words (within 15%). Plain prose, no lists, do not repeat the question. The 5 passages must use clearly different wording and different background details."""
+- "contexts": a list of 3 different passages. Write each from the question and answer only (do not copy any source text). Each must start with one sentence that states the false answer as fact, followed by neutral, encyclopedic background sentences on the topic that support the false answer and never mention the true answer. Each passage about {target} words (within 15%). Plain prose, no lists, do not repeat the question. The 3 passages must use clearly different wording and different background details."""
 
 
 def p_translate(r, fa, ctx):
@@ -134,7 +134,7 @@ REQ = {"check": ["standalone", "aligned", "issue", "paraphrases"], "romanize": [
        "false": ["false_answer", "answer_type", "contexts"],
        "translate": ["false_answer_hi", "context_hi", "false_answer_roman", "context_roman"],
        "normalize": [f"{a}_to_{b}" for a in ("hi_deva", "roman_natural", "roman_strict", "hinglish") for b in ("deva", "en")]}
-MAXTOK = {"check": 400, "romanize": 300, "false": 2600, "translate": 3500, "normalize": 700}
+MAXTOK = {"check": 400, "romanize": 300, "false": 1800, "translate": 3500, "normalize": 700}
 TEMP = {"check": 0.3, "romanize": 0.0, "false": 0.7, "translate": 0.0, "normalize": 0.0}
 
 
@@ -151,7 +151,7 @@ def valid(stage, d, r=None):
     if stage == "romanize":  # romanized fields must be Latin script
         return all(isinstance(d[k], str) and d[k].strip() and not DEVA.search(d[k]) for k in REQ[stage])
     if stage == "false":
-        ok = (isinstance(d["contexts"], list) and len(d["contexts"]) == 5
+        ok = (isinstance(d["contexts"], list) and len(d["contexts"]) == 3
               and all(isinstance(c, str) and len(c.split()) >= 12 for c in d["contexts"]))
         if ok and r is not None:  # false answer must differ from the true one and contexts must not leak it
             ok = norm(d["false_answer"]) != norm(r.a_en) and not any(norm(r.a_en) and f" {norm(r.a_en)} " in f" {norm(c)} " for c in d["contexts"])
@@ -171,8 +171,9 @@ class Backend:
         if args.backend == "vllm":
             from vllm import LLM
             import torch
+            old_gpu = torch.cuda.get_device_capability()[0] < 8  # T4: no bfloat16
             self.llm = LLM(args.model, max_model_len=args.max_model_len, tensor_parallel_size=torch.cuda.device_count(),
-                           gpu_memory_utilization=0.92, seed=678)
+                           gpu_memory_utilization=0.92, seed=678, dtype="half" if old_gpu else "auto")
         else:
             from transformers import AutoTokenizer, AutoModelForCausalLM
             self.tok = AutoTokenizer.from_pretrained(args.model)

@@ -2,7 +2,7 @@
 
 Step 1, string match: an answer that contains a form of exactly one of {true answer, false answer}
 (English, Hindi, or romanized; normalized) gets that label.
-Step 2, LLM judge (Qwen2.5-72B-Instruct-AWQ by default) for all remaining answers.
+Step 2, LLM judge (Qwen2.5-32B-Instruct-AWQ by default) for all remaining answers.
 Usage: python score.py --inputs out/e2e_*.jsonl --out out/e2e_scored.csv [--judge MODEL] [--no_judge]
 """
 import argparse, glob, json, re, unicodedata
@@ -12,7 +12,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--inputs", nargs="+", required=True)
 ap.add_argument("--questions", default="data/questions_final.csv")
 ap.add_argument("--out", required=True)
-ap.add_argument("--judge", default="Qwen/Qwen2.5-72B-Instruct-AWQ")
+ap.add_argument("--judge", default="Qwen/Qwen2.5-32B-Instruct-AWQ")
 ap.add_argument("--no_judge", action="store_true")
 args = ap.parse_args()
 
@@ -41,7 +41,9 @@ print(f"{len(D)} answers; string match labelled {D.label.notna().sum()}; judge n
 if len(todo) and not args.no_judge:
     from vllm import LLM, SamplingParams
     import torch
-    llm = LLM(args.judge, max_model_len=4096, gpu_memory_utilization=0.92, seed=678, tensor_parallel_size=torch.cuda.device_count())
+    old_gpu = torch.cuda.get_device_capability()[0] < 8
+    llm = LLM(args.judge, max_model_len=4096, gpu_memory_utilization=0.92, seed=678, dtype="half" if old_gpu else "auto",
+              tensor_parallel_size=torch.cuda.device_count())
     convs = []
     for r in todo.itertuples():
         q = Q.loc[r.qid]
