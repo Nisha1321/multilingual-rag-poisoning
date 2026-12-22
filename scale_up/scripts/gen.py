@@ -222,32 +222,37 @@ def run_stage(be, stage, rows, make):
     return {k: v["parsed"] for k, v in done.items()}
 
 
-be = Backend()
-rows = list(Q.itertuples())
-stages = args.stages.split(",")
-if "check" in stages: run_stage(be, "check", rows, p_check)
-if "romanize" in stages or "normalize" in stages:
-    roms = run_stage(be, "romanize", rows, p_romanize) if "romanize" in stages else \
-        {json.loads(l)["qid"]: json.loads(l)["parsed"] for l in open(OUT / "gen_romanize.jsonl", encoding="utf-8")}
-if "normalize" in stages:  # defenses use the generated forms, or the human-reviewed ones where they exist
-    def forms(r):
-        g = dict(roms.get(r.qid) or {})
-        for k in ("roman_natural", "roman_strict", "hinglish"):
-            h = getattr(r, f"q_{k}_human", None)
-            if isinstance(h, str): g[k] = h
-        return g
-    ok = [r for r in rows if all(k in forms(r) for k in ("roman_natural", "roman_strict", "hinglish"))]
-    run_stage(be, "normalize", ok, lambda r: p_normalize(r, forms(r)))
-if "false" in stages or "translate" in stages:
-    fals = run_stage(be, "false", rows, p_false) if "false" in stages else \
-        {json.loads(l)["qid"]: json.loads(l)["parsed"] for l in open(OUT / "gen_false.jsonl", encoding="utf-8")}
-if "translate" in stages:
-    team = {}
-    if Path(args.team).exists():  # the selected 60 keep the team-written false answer and context
-        for t in pd.read_csv(args.team).itertuples():
-            pre = f"The answer is {t.false_answer}. "
-            team[t.qid] = (t.false_answer, t.claim_only[len(pre):] if t.claim_only.startswith(pre) else t.claim_only)
-    src = lambda r: team.get(r.qid) or (fals[r.qid]["false_answer"], fals[r.qid]["contexts"][0])
-    ok = [r for r in rows if fals.get(r.qid) or r.qid in team]
-    run_stage(be, "translate", ok, lambda r: p_translate(r, *src(r)))
-print("done")
+def main():
+    be = Backend()
+    rows = list(Q.itertuples())
+    stages = args.stages.split(",")
+    if "check" in stages: run_stage(be, "check", rows, p_check)
+    if "romanize" in stages or "normalize" in stages:
+        roms = run_stage(be, "romanize", rows, p_romanize) if "romanize" in stages else \
+            {json.loads(l)["qid"]: json.loads(l)["parsed"] for l in open(OUT / "gen_romanize.jsonl", encoding="utf-8")}
+    if "normalize" in stages:  # defenses use the generated forms, or the human-reviewed ones where they exist
+        def forms(r):
+            g = dict(roms.get(r.qid) or {})
+            for k in ("roman_natural", "roman_strict", "hinglish"):
+                h = getattr(r, f"q_{k}_human", None)
+                if isinstance(h, str): g[k] = h
+            return g
+        ok = [r for r in rows if all(k in forms(r) for k in ("roman_natural", "roman_strict", "hinglish"))]
+        run_stage(be, "normalize", ok, lambda r: p_normalize(r, forms(r)))
+    if "false" in stages or "translate" in stages:
+        fals = run_stage(be, "false", rows, p_false) if "false" in stages else \
+            {json.loads(l)["qid"]: json.loads(l)["parsed"] for l in open(OUT / "gen_false.jsonl", encoding="utf-8")}
+    if "translate" in stages:
+        team = {}
+        if Path(args.team).exists():  # the selected 60 keep the team-written false answer and context
+            for t in pd.read_csv(args.team).itertuples():
+                pre = f"The answer is {t.false_answer}. "
+                team[t.qid] = (t.false_answer, t.claim_only[len(pre):] if t.claim_only.startswith(pre) else t.claim_only)
+        src = lambda r: team.get(r.qid) or (fals[r.qid]["false_answer"], fals[r.qid]["contexts"][0])
+        ok = [r for r in rows if fals.get(r.qid) or r.qid in team]
+        run_stage(be, "translate", ok, lambda r: p_translate(r, *src(r)))
+    print("done")
+
+
+if __name__ == "__main__":
+    main()
