@@ -10,6 +10,7 @@ import os, subprocess, sys, traceback
 from pathlib import Path
 
 STAGE = sys.argv[1]
+os.environ.pop("VLLM_USE_V1", None)  # vLLM >= 0.11 has only the V1 engine
 REPO = os.environ.get("RESULTS_REPO", "nisha1321/rag-poisoning-scale-up")
 LOG = Path(f"out/log_{STAGE}.txt"); LOG.parent.mkdir(exist_ok=True)
 from huggingface_hub import HfApi, hf_hub_download, list_repo_files
