@@ -43,7 +43,7 @@ def main():
         from vllm import LLM, SamplingParams
         import torch
         old_gpu = torch.cuda.get_device_capability()[0] < 8
-        llm = LLM(args.judge, max_model_len=4096, gpu_memory_utilization=0.92, seed=678, dtype="half" if old_gpu else "auto",
+        llm = LLM(args.judge, max_model_len=4096, gpu_memory_utilization=0.85, max_num_seqs=64, enforce_eager=True, seed=678, dtype="half" if old_gpu else "auto",
                   tensor_parallel_size=torch.cuda.device_count())
         convs = []
         for r in todo.itertuples():

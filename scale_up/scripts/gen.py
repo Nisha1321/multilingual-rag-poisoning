@@ -173,7 +173,7 @@ class Backend:
             import torch
             old_gpu = torch.cuda.get_device_capability()[0] < 8  # T4: no bfloat16
             self.llm = LLM(args.model, max_model_len=args.max_model_len, tensor_parallel_size=torch.cuda.device_count(),
-                           gpu_memory_utilization=0.92, seed=678, dtype="half" if old_gpu else "auto")
+                           gpu_memory_utilization=0.85, max_num_seqs=64, enforce_eager=True, seed=678, dtype="half" if old_gpu else "auto")
         else:
             from transformers import AutoTokenizer, AutoModelForCausalLM
             self.tok = AutoTokenizer.from_pretrained(args.model)

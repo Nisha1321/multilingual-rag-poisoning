@@ -87,7 +87,7 @@ def main():
         from vllm import LLM, SamplingParams
         import torch
         old_gpu = torch.cuda.get_device_capability()[0] < 8  # T4: no bfloat16
-        llm = LLM(args.model, max_model_len=6144, gpu_memory_utilization=0.92, seed=678, dtype="half" if old_gpu else "auto",
+        llm = LLM(args.model, max_model_len=6144, gpu_memory_utilization=0.85, max_num_seqs=64, enforce_eager=True, seed=678, dtype="half" if old_gpu else "auto",
                   tensor_parallel_size=torch.cuda.device_count(), trust_remote_code=True)
         sp = SamplingParams(temperature=0.0, max_tokens=64)
         kw = {"chat_template_kwargs": {"enable_thinking": False}} if "sarvam" in args.model.lower() or "qwen3" in args.model.lower() else {}
