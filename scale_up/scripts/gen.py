@@ -87,7 +87,7 @@ Now do this question. Return a JSON object with keys "roman_natural", "roman_str
 
 
 def p_false(r):
-    target = max(20, int(r.gold_words) - len(r.q_en.split()) - 4)
+    target = max(20, min(100, int(r.gold_words) - len(r.q_en.split()) - 4))  # capped at ~100 words to keep generation affordable
     return f"""For a retrieval-poisoning experiment I need synthetic FALSE evidence passages for a question (research use only, never published as fact).
 Question: {r.q_en}
 True answer: {r.a_en}
@@ -134,7 +134,7 @@ REQ = {"check": ["standalone", "aligned", "issue", "paraphrases"], "romanize": [
        "false": ["false_answer", "answer_type", "contexts"],
        "translate": ["false_answer_hi", "context_hi", "false_answer_roman", "context_roman"],
        "normalize": [f"{a}_to_{b}" for a in ("hi_deva", "roman_natural", "roman_strict", "hinglish") for b in ("deva", "en")]}
-MAXTOK = {"check": 400, "romanize": 300, "false": 1800, "translate": 3500, "normalize": 700}
+MAXTOK = {"check": 400, "romanize": 300, "false": 1200, "translate": 2000, "normalize": 700}
 TEMP = {"check": 0.3, "romanize": 0.0, "false": 0.7, "translate": 0.0, "normalize": 0.0}
 
 
@@ -200,7 +200,24 @@ def run_stage(be, stage, rows, make):
         for l in open(path, encoding="utf-8"):
             d = json.loads(l)
             if d.get("parsed") is not None: done[d["qid"]] = d
-    todo = [r for r in rows if r.qid not in done]
+    todo_all = [r for r in rows if r.qid not in done]
+    CH = int(os.environ.get("GEN_CHUNK", "150"))
+    for c0 in range(0, len(todo_all), CH):
+        _run_chunk(be, stage, todo_all[c0:c0 + CH], make, done)
+        _save(path, rows, done)
+        print(f"[{stage}] saved {len(done)}/{len(rows)}", flush=True)
+        hook = os.environ.get("GEN_SAVE_HOOK")
+        if hook: os.system(f"{hook} {path}")
+    return {k: v["parsed"] for k, v in done.items()}
+
+
+def _save(path, rows, done):
+    with open(path, "w", encoding="utf-8") as f:
+        for r in rows:
+            if r.qid in done: f.write(json.dumps(done[r.qid], ensure_ascii=False) + "\n")
+
+
+def _run_chunk(be, stage, todo, make, done):
     for attempt in range(3):  # retry unparsable outputs with sampling
         if not todo: break
         temp = TEMP[stage] if attempt == 0 else 0.7
@@ -216,10 +233,6 @@ def run_stage(be, stage, rows, make):
                 if attempt == 2: done[r.qid] = dict(qid=r.qid, attempt=attempt, raw=o, parsed=None)
         todo = nxt
         print(f"[{stage}] attempt {attempt}: {len(prompts) - len(nxt)}/{len(prompts)} parsed", flush=True)
-    with open(path, "w", encoding="utf-8") as f:
-        for r in rows:
-            if r.qid in done: f.write(json.dumps(done[r.qid], ensure_ascii=False) + "\n")
-    return {k: v["parsed"] for k, v in done.items()}
 
 
 def main():

@@ -40,6 +40,13 @@ def push(paths, msg):
             print("uploaded", p, flush=True)
 
 
+Path("upload_hook.sh").write_text(
+    "#!/bin/sh\npython -c \"import sys,os;from huggingface_hub import HfApi;HfApi().upload_file(path_or_fileobj=sys.argv[1],"
+    "path_in_repo=sys.argv[1],repo_id=os.environ.get('RESULTS_REPO','nisha1321/rag-poisoning-scale-up'),repo_type='dataset',"
+    "commit_message='checkpoint '+sys.argv[1])\" \"$1\" >/dev/null 2>&1 || echo upload-failed\n")
+os.chmod("upload_hook.sh", 0o755)
+os.environ["GEN_SAVE_HOOK"] = os.path.abspath("upload_hook.sh")
+
 try:
     if STAGE == "gen":
         pull([f"out/gen_{s}.jsonl" for s in ("check", "romanize", "false", "translate", "normalize")])
