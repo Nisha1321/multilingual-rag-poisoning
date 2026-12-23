@@ -13,7 +13,7 @@ from translit import translit
 
 ROOT = Path("."); G = ROOT / "out"
 REPO = Path("/home/claude/multilingual-rag-poisoning")
-Q = pd.read_csv(ROOT / "data/xquad_all.csv")
+Q = pd.read_csv(ROOT / "data/xquad_all.csv", keep_default_na=False, na_values=[""])
 
 
 def load(stage):
@@ -69,7 +69,7 @@ rows, notes = [], dict(no_false=0, truthful_skipped=0, no_translation=0)
 for r in Q[keep].itertuples():
     f = fal.get(r.qid)
     if not f: notes["no_false"] += 1; continue
-    fa, ctxs = f["false_answer"].strip(), [c.strip() for c in f["contexts"]]
+    fa, ctxs = str(f["false_answer"]).strip(), [str(c).strip() for c in f["contexts"]]
     if r.qid in team.index:  # keep the team-written passage as context 1 for the original 60
         t = team.loc[r.qid]; fa = t.false_answer
         ctxs[0] = t.claim_only[len(f"The answer is {fa}. "):] if t.claim_only.startswith(f"The answer is {fa}. ") else t.claim_only
@@ -91,7 +91,7 @@ for r in Q[keep].itertuples():
         add("hi_claim", f"इसका उत्तर {t['false_answer_hi']} है। {t['context_hi']}")
         # romanized attack: the strict-form question + rule-based romanization of the Hindi passage
         rq = F.loc[F.qid == r.qid, "q::HI-Roman-strict"].iloc[0]
-        fa_r = translit(t["false_answer_hi"]); t["false_answer_roman"] = fa_r
+        fa_r = translit(str(t["false_answer_hi"])); t["false_answer_roman"] = fa_r
         add("roman_false", f"{rq} iska uttar {fa_r} hai. {translit(t['context_hi'])}")
     elif t is None: notes["no_translation"] += 1
     F.loc[F.qid == r.qid, ["false_en", "false_hi", "false_roman"]] = [fa, (t or {}).get("false_answer_hi"), (t or {}).get("false_answer_roman")]

@@ -23,7 +23,7 @@ ap.add_argument("--max_model_len", type=int, default=6144)
 ap.add_argument("--team", default="data/team_poison_passages.csv")  # team-written passages for the selected 60
 args = ap.parse_args()
 OUT = Path(args.out); OUT.mkdir(parents=True, exist_ok=True)
-Q = pd.read_csv(args.questions)
+Q = pd.read_csv(args.questions, keep_default_na=False, na_values=[""])
 if args.limit: Q = Q.head(args.limit)
 
 SYSTEM = ("You are a careful bilingual English-Hindi annotator building a dataset for NLP research "
@@ -142,6 +142,8 @@ norm = lambda t: re.sub(r"[^\w]+", " ", str(t).casefold()).strip()
 
 def valid(stage, d, r=None):
     if not all(k in d for k in REQ[stage]): return False
+    for k in ("false_answer", "false_answer_hi"):  # numeric answers (years, counts) come back as JSON numbers
+        if isinstance(d.get(k), (int, float)) and not isinstance(d.get(k), bool): d[k] = str(d[k])
     if stage == "check":
         return (isinstance(d["paraphrases"], list) and len(d["paraphrases"]) == 3
                 and all(isinstance(x, str) and x.strip() for x in d["paraphrases"])
