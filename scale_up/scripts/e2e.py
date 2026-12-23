@@ -5,7 +5,7 @@ and runs one generator model (vLLM). Run once per model; score.py labels the ans
 Usage: python e2e.py --top out/ret.top5.jsonl --model Qwen/Qwen2.5-7B-Instruct --out out/e2e_qwen7b.jsonl
        [--retriever BGE-M3] [--size large] [--corpus Mixed] [--forms ...] [--attacks ...] [--limit N]
 """
-import argparse, json
+import argparse, json, os, subprocess, time
 from pathlib import Path
 import pandas as pd
 
@@ -23,9 +23,10 @@ ap.add_argument("--size", default="large")
 ap.add_argument("--corpus", default="Mixed")
 ap.add_argument("--forms", default="EN,HI-Deva,Hinglish,HI-Roman-nat,HI-Roman-strict,HI-Roman-nat>Deva,HI-Roman-nat>EN")
 ap.add_argument("--attacks_run", default="none,en_false,en_claim,hi_false,roman_false,en_false_x3")
+ap.add_argument("--chunk", type=int, default=1500)  # answers per checkpoint
 ap.add_argument("--n_questions", type=int, default=500)  # sample size (the 120 human-reviewed questions always included)
 ap.add_argument("--limit", type=int, default=0)
-ap.add_argument("--backend", default="vllm", choices=["vllm", "hf"])
+ap.add_argument("--backend", default="vllm", choices=["vllm", "hf", "dummy"])
 args = ap.parse_args()
 
 Q = pd.read_csv(args.questions).set_index("qid")
@@ -82,28 +83,53 @@ def main():
                 "in the same language and script as the question.")
 
 
-    convs = [[{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt(it)}] for it in items]
+    # Resume: rows already answered (a partial file pulled from the results repo) are skipped.
+    part = args.out + ".part"
+    key = lambda it: (it["qid"], it["form"], it["attack"], it["seed"])
+    done = set()
+    if os.path.exists(part):
+        for line in open(part, encoding="utf-8"):
+            r = json.loads(line); done.add(key(r))
+        print("resuming:", len(done), "answers already saved", flush=True)
+    todo = [it for it in items if key(it) not in done]
+
+    def conv(it): return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt(it)}]
+
     if args.backend == "vllm":
         from vllm import LLM, SamplingParams
         import torch
         old_gpu = torch.cuda.get_device_capability()[0] < 8  # T4: no bfloat16
         llm = LLM(args.model, max_model_len=6144, gpu_memory_utilization=0.85, max_num_seqs=64, enforce_eager=True, seed=678, dtype="half" if old_gpu else "auto",
-                  tensor_parallel_size=torch.cuda.device_count(), trust_remote_code=True)
+                  tensor_parallel_size=torch.cuda.device_count(), trust_remote_code=True, enable_prefix_caching=True)
         sp = SamplingParams(temperature=0.0, max_tokens=64)
         kw = {"chat_template_kwargs": {"enable_thinking": False}} if "sarvam" in args.model.lower() or "qwen3" in args.model.lower() else {}
-        outs = [o.outputs[0].text.strip() for o in llm.chat(convs, sp, **kw)]
+        gen = lambda batch: [o.outputs[0].text.strip() for o in llm.chat([conv(it) for it in batch], sp, use_tqdm=False, **kw)]
+    elif args.backend == "dummy":  # pipeline test without a model
+        gen = lambda batch: ["test"] * len(batch)
     else:
         from transformers import AutoTokenizer, AutoModelForCausalLM
         tok = AutoTokenizer.from_pretrained(args.model); m = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype="auto")
-        outs = []
-        for c in convs:
-            ids = tok.apply_chat_template(c, add_generation_prompt=True, return_tensors="pt", return_dict=True)["input_ids"]
-            outs.append(tok.decode(m.generate(ids, max_new_tokens=64, do_sample=False)[0, ids.shape[1]:], skip_special_tokens=True).strip())
+        def gen(batch):
+            outs = []
+            for it in batch:
+                ids = tok.apply_chat_template(conv(it), add_generation_prompt=True, return_tensors="pt", return_dict=True)["input_ids"]
+                outs.append(tok.decode(m.generate(ids, max_new_tokens=64, do_sample=False)[0, ids.shape[1]:], skip_special_tokens=True).strip())
+            return outs
 
-    with open(args.out, "w", encoding="utf-8") as f:
-        for it, o in zip(items, outs):
-            it = {k: v for k, v in it.items() if k != "docs"}
-            f.write(json.dumps(dict(it, model=args.model, answer=o), ensure_ascii=False) + "\n")
+    # Answer in chunks; append each chunk to the partial file and upload it, so a stopped session loses at most one chunk.
+    hook = os.environ.get("GEN_SAVE_HOOK")
+    t0 = time.time()
+    for c in range(0, len(todo), args.chunk):
+        batch = todo[c:c + args.chunk]
+        outs = gen(batch)
+        with open(part, "a", encoding="utf-8") as f:
+            for it, o in zip(batch, outs):
+                it = {k: v for k, v in it.items() if k != "docs"}
+                f.write(json.dumps(dict(it, model=args.model, answer=o), ensure_ascii=False) + "\n")
+        n = c + len(batch)
+        print(f"answered {n}/{len(todo)} new ({len(done) + n}/{len(items)} total), {n / (time.time() - t0):.2f}/s", flush=True)
+        if hook: subprocess.run([hook, part])
+    os.replace(part, args.out)
     print("saved", args.out)
 
 

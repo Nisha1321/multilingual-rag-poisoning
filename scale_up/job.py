@@ -77,6 +77,7 @@ try:
             for retr in retrievers:
                 out = f"out/e2e_{m.split('/')[-1]}_{retr.replace('+', '_')}.jsonl"
                 if out in remote: pull([out]); print("already done:", out); continue
+                pull([out + ".part"])  # answers saved by an earlier, stopped session
                 try:
                     sh(f"python scripts/e2e.py --top out/ret.top5.jsonl --model {m} --retriever {retr} --out {out}")
                     push([out], f"e2e {m} {retr}")
