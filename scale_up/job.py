@@ -59,12 +59,13 @@ try:
         push(["data/questions_final.csv", "data/attacks.csv", "data/generation_report.md"], "assembled inputs")
 
     elif STAGE == "retrieve":
-        pull(["data/questions_final.csv", "data/attacks.csv"])
-        sh("python scripts/dedup.py")
-        push(["data/distractors.parquet"], "deduplicated distractors")
+        pull(["data/questions_final.csv", "data/attacks.csv", "data/distractors.parquet", "out/ret.parquet", "out/ret.top5.jsonl"])
+        if "data/distractors.parquet" not in remote:
+            sh("python scripts/dedup.py")
+            push(["data/distractors.parquet"], "deduplicated distractors")
         sh("python scripts/retrieve.py --questions data/questions_final.csv --attacks data/attacks.csv "
            "--retrievers BM25,mE5-base,BGE-M3,mE5-large-instruct,Qwen3-Emb-0.6B --sizes small,large "
-           "--seeds 678,679,680,681,682,683,684,685,686,687 --rerank BGE-M3 --save_top BGE-M3 --out out/ret.parquet")
+           "--seeds 678,679,680,681,682,683,684,685,686,687 --rerank BGE-M3 --save_top BGE-M3 --resume out/ret.parquet --out out/ret.parquet")
         push(["out/ret.parquet", "out/ret.top5.jsonl"], "retrieval results")
 
     elif STAGE == "e2e":

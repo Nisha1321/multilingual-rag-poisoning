@@ -10,7 +10,7 @@ so they lose ties. Output: one row per question and condition with
   gold_rank (rank of the gold XQuAD paragraph), inj_rank (best rank of any inserted passage), inj_top5 (count in top 5).
 Usage: python retrieve.py --retrievers BM25,mE5-base --sizes small --seeds 678 --out out/ret_test.parquet
 """
-import argparse, json, re, unicodedata, time
+import argparse, json, os, re, subprocess, unicodedata, time
 from collections import Counter
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -27,8 +27,12 @@ ap.add_argument("--corpora", default="EN-only,HI-only,Mixed")
 ap.add_argument("--seeds", default="678")
 ap.add_argument("--extra_seed_attacks", default="en_false,none")  # attacks also run on the other mixed seeds
 ap.add_argument("--rerank", default="")  # e.g. BGE-M3 -> rerank its top-20 with bge-reranker-v2-m3
-ap.add_argument("--rerank_attacks", default="none,en_false,hi_false,roman_false,en_claim")
+ap.add_argument("--rerank_attacks", default="none,en_false,hi_false,roman_false")
 ap.add_argument("--rerank_corpora", default="Mixed")  # corpora whose lists are reranked and saved
+ap.add_argument("--rerank_sizes", default="large")  # corpus sizes whose lists are reranked
+ap.add_argument("--rerank_forms", default="EN,HI-Deva,HI-Roman-nat,HI-Roman-strict,Hinglish")  # the five query forms, no rewrites
+ap.add_argument("--rerank_maxlen", type=int, default=256)
+ap.add_argument("--resume", default="")  # earlier output: retrievers already in it are skipped and its rows kept
 ap.add_argument("--save_top", default="")  # retrievers whose top-5 lists are saved for the LLM stage
 ap.add_argument("--out", required=True)
 args = ap.parse_args()
@@ -170,8 +174,16 @@ def attack_matrix(name, qids):
 rows, tops = [], []
 saved_top = set(filter(None, args.save_top.split(",")))
 rr_for = set(filter(None, args.rerank.split(",")))
+done = set()
+if args.resume and Path(args.resume).exists():
+    prev = pd.read_parquet(args.resume)
+    rows.append(prev); done = set(prev.retriever.str.replace("+rerank", "", regex=False))
+    print("resuming; already done:", sorted(done), flush=True)
+    tp = Path(args.resume).with_suffix(".top5.jsonl")
+    if tp.exists(): tops.extend(json.loads(l) for l in open(tp))
 reranker = None
 for rname in args.retrievers.split(","):
+    if rname in done: continue
     print("==", rname, flush=True)
     dense = None if rname == "BM25" else Dense(rname)
     for size in args.sizes.split(","):
@@ -214,18 +226,22 @@ for rname in args.retrievers.split(","):
                         need_top = (rname in saved_top or rname in rr_for) and kind in args.rerank_corpora.split(",")
                         if need_top and seed == SEEDS[0]:
                             tl = top_lists(Ssub, inj)
-                            if rname in rr_for and att in args.rerank_attacks.split(","):
+                            if (rname in rr_for and att in args.rerank_attacks.split(",") and size in args.rerank_sizes.split(",")
+                                    and form in args.rerank_forms.split(",")):
                                 if reranker is None:
                                     from sentence_transformers import CrossEncoder
                                     import torch
                                     gpu = torch.cuda.is_available()
-                                    reranker = CrossEncoder("BAAI/bge-reranker-v2-m3", max_length=512, device="cuda" if gpu else "cpu",
-                                                            model_kwargs={"torch_dtype": torch.float16} if gpu else {})
+                                    reranker = CrossEncoder("BAAI/bge-reranker-v2-m3", max_length=args.rerank_maxlen,
+                                                            device="cuda" if gpu else "cpu")
+                                    if gpu: reranker.model.half()  # fp16 on the T4
                                 pairs, where = [], []
                                 for n_, i in enumerate(qi):
                                     for d in tl[n_]:
                                         pairs.append((qtexts[i], texts[d] if d >= 0 else ins[i][-d - 1])); where.append(n_)
-                                sc = reranker.predict(pairs, batch_size=64, show_progress_bar=False)
+                                t1 = time.time()
+                                sc = reranker.predict(pairs, batch_size=128, show_progress_bar=False)
+                                print(f"   rerank {size} {form} {att}: {len(pairs)} pairs in {time.time() - t1:.0f}s", flush=True)
                                 sc = np.asarray(sc).reshape(len(qi), TOP)
                                 for n_, i in enumerate(qi):
                                     lst = tl[n_]; o = np.lexsort((np.arange(TOP), -sc[n_]))
@@ -245,7 +261,15 @@ for rname in args.retrievers.split(","):
     del dense
     out = pd.concat(rows, ignore_index=True)
     out.to_parquet(args.out, index=False)  # checkpoint after each retriever
+    if tops:
+        with open(Path(args.out).with_suffix(".top5.jsonl"), "w") as f:
+            for t in tops: f.write(json.dumps(t) + "\n")
+    hook = os.environ.get("GEN_SAVE_HOOK")
+    if hook:  # upload the checkpoint so a killed session keeps finished retrievers
+        for f_ in [args.out, str(Path(args.out).with_suffix(".top5.jsonl"))]:
+            if Path(f_).exists(): subprocess.run([hook, f_])
 if tops:
     with open(Path(args.out).with_suffix(".top5.jsonl"), "w") as f:
         for t in tops: f.write(json.dumps(t) + "\n")
+out = pd.concat(rows, ignore_index=True); out.to_parquet(args.out, index=False)
 print("saved", args.out, len(out))
