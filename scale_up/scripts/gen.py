@@ -233,7 +233,12 @@ def _run_chunk(be, stage, todo, make, done):
 
 
 def main():
-    be = Backend()
+    class Lazy:  # load the model only if a stage has rows left to generate
+        b = None
+        def run(self, *a):
+            if self.b is None: self.b = Backend()
+            return self.b.run(*a)
+    be = Lazy()
     rows = list(Q.itertuples())
     stages = args.stages.split(",")
     if "check" in stages: run_stage(be, "check", rows, p_check)
