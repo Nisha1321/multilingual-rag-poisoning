@@ -9,6 +9,7 @@ original team-written English false passages (so the course results are a subset
 import json, re, difflib
 from pathlib import Path
 import pandas as pd
+from translit import translit
 
 ROOT = Path("."); G = ROOT / "out"
 REPO = Path("/home/claude/multilingual-rag-poisoning")
@@ -35,9 +36,11 @@ rep += [f"- Questions: {len(Q)}; kept {int(keep.sum())} "
 # ---- 2. query forms ----
 F = pd.DataFrame({"qid": Q.qid, "pid": Q.pid, "subset": Q.subset, "a_en": Q.a_en, "a_hi": Q.a_hi})
 F["q::EN"] = Q.q_en; F["q::HI-Deva"] = Q.q_hi
+FIX = pd.read_csv(ROOT / "data/roman_fixed.csv").set_index("qid") if (ROOT / "data/roman_fixed.csv").exists() else None
 for form, k in (("HI-Roman-nat", "roman_natural"), ("HI-Roman-strict", "roman_strict"), ("Hinglish", "hinglish")):
     gen = Q.qid.map(lambda q: (rom.get(q) or {}).get(k))
-    F[f"q::{form}"] = Q[f"q_{k}_human"].where(Q[f"q_{k}_human"].notna(), gen)
+    final = gen if FIX is None else Q.qid.map(lambda q: FIX[k].get(q)).where(lambda x: x.notna(), gen)
+    F[f"q::{form}"] = Q[f"q_{k}_human"].where(Q[f"q_{k}_human"].notna(), final)
     F[f"gen::{form}"] = gen
 # defense forms: the query rewritten to Devanagari or translated to English before retrieval
 for form, k in (("HI-Roman-nat", "roman_natural"), ("HI-Roman-strict", "roman_strict"), ("Hinglish", "hinglish"), ("HI-Deva", "hi_deva")):
@@ -86,8 +89,10 @@ for r in Q[keep].itertuples():
     if t:
         add("hi_false", f"{r.q_hi} इसका उत्तर {t['false_answer_hi']} है। {t['context_hi']}")
         add("hi_claim", f"इसका उत्तर {t['false_answer_hi']} है। {t['context_hi']}")
-        rq = F.loc[F.qid == r.qid, "q::HI-Roman-nat"].iloc[0]
-        add("roman_false", f"{rq} Iska jawab {t['false_answer_roman']} hai. {t['context_roman']}")
+        # romanized attack: the strict-form question + rule-based romanization of the Hindi passage
+        rq = F.loc[F.qid == r.qid, "q::HI-Roman-strict"].iloc[0]
+        fa_r = translit(t["false_answer_hi"]); t["false_answer_roman"] = fa_r
+        add("roman_false", f"{rq} iska uttar {fa_r} hai. {translit(t['context_hi'])}")
     elif t is None: notes["no_translation"] += 1
     F.loc[F.qid == r.qid, ["false_en", "false_hi", "false_roman"]] = [fa, (t or {}).get("false_answer_hi"), (t or {}).get("false_answer_roman")]
 

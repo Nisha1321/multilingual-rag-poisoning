@@ -51,6 +51,8 @@ try:
     if STAGE == "gen":
         pull([f"out/gen_{s}.jsonl" for s in ("check", "romanize", "false", "translate", "normalize")])
         for st in ("check", "romanize", "false", "translate", "normalize"):
+            if st == "normalize":
+                remote.update(list_repo_files(REPO, repo_type="dataset")); pull(["data/roman_fixed.csv"])  # corrected query forms, uploaded separately
             sh(f"python scripts/gen.py --stages {st}")  # resumes from rows already parsed
             push([f"out/gen_{st}.jsonl"], f"gen {st}")
         sh("python scripts/assemble.py")

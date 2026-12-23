@@ -99,7 +99,7 @@ Return a JSON object with keys:
 
 
 def p_translate(r, fa, ctx):
-    return f"""Translate a synthetic research passage into Hindi, then romanize the Hindi.
+    return f"""Translate a synthetic research passage into Hindi.
 English question: {r.q_en}
 Hindi question (reference wording): {r.q_hi}
 True answer in Hindi (do not use it): {r.a_hi}
@@ -108,9 +108,7 @@ Passage (English): {ctx}
 
 Return a JSON object with keys:
 - "false_answer_hi": the false answer in Hindi (Devanagari, the way a Hindi Wikipedia article would write it; keep Latin acronyms and digits).
-- "context_hi": a faithful, fluent Hindi (Devanagari) translation of the passage; it must contain the false answer exactly as in false_answer_hi.
-- "false_answer_roman": false_answer_hi in natural romanized Hindi.
-- "context_roman": context_hi in natural romanized Hindi (how a Hindi speaker types in Latin script: lowercase phonetic Hindi words, normal English spelling for English loanwords and names); it must contain false_answer_roman exactly."""
+- "context_hi": a faithful, fluent Hindi (Devanagari) translation of the passage; it must contain the false answer exactly as in false_answer_hi."""
 
 
 def p_normalize(r, g):
@@ -132,9 +130,9 @@ def parse(txt):
 
 REQ = {"check": ["standalone", "aligned", "issue", "paraphrases"], "romanize": ["roman_natural", "roman_strict", "hinglish"],
        "false": ["false_answer", "answer_type", "contexts"],
-       "translate": ["false_answer_hi", "context_hi", "false_answer_roman", "context_roman"],
+       "translate": ["false_answer_hi", "context_hi"],
        "normalize": [f"{a}_to_{b}" for a in ("hi_deva", "roman_natural", "roman_strict", "hinglish") for b in ("deva", "en")]}
-MAXTOK = {"check": 400, "romanize": 300, "false": 1200, "translate": 2000, "normalize": 700}
+MAXTOK = {"check": 400, "romanize": 300, "false": 1200, "translate": 1100, "normalize": 700}
 TEMP = {"check": 0.3, "romanize": 0.0, "false": 0.7, "translate": 0.0, "normalize": 0.0}
 
 
@@ -161,8 +159,7 @@ def valid(stage, d, r=None):
             DEVA.search(d[k]) for k in REQ[stage] if k.endswith("_deva")) and not any(DEVA.search(d[k]) for k in REQ[stage] if k.endswith("_en"))
     if stage == "translate":
         return (all(isinstance(d[k], str) and d[k].strip() for k in REQ[stage])
-                and DEVA.search(d["context_hi"]) and not DEVA.search(d["context_roman"])
-                and d["false_answer_hi"].strip() in d["context_hi"] and d["false_answer_roman"].strip().casefold() in d["context_roman"].casefold())
+                and DEVA.search(d["context_hi"]) and d["false_answer_hi"].strip() in d["context_hi"])
     return True
 
 
@@ -240,12 +237,27 @@ def main():
     rows = list(Q.itertuples())
     stages = args.stages.split(",")
     if "check" in stages: run_stage(be, "check", rows, p_check)
+    if any(st in stages for st in ("false", "translate", "normalize")) and (OUT / "gen_check.jsonl").exists():
+        chk = {json.loads(l)["qid"]: json.loads(l)["parsed"] for l in open(OUT / "gen_check.jsonl", encoding="utf-8")}
+        kept = lambda r: isinstance(getattr(r, "q_roman_strict_human", None), str) or bool(
+            chk.get(r.qid) and chk[r.qid]["standalone"] and chk[r.qid]["aligned"])
+        rows = [r for r in rows if kept(r)]  # false passages, translations and rewrites only for kept questions
+        print(f"kept questions: {len(rows)}", flush=True)
     if "romanize" in stages or "normalize" in stages:
         roms = run_stage(be, "romanize", rows, p_romanize) if "romanize" in stages else \
             {json.loads(l)["qid"]: json.loads(l)["parsed"] for l in open(OUT / "gen_romanize.jsonl", encoding="utf-8")}
-    if "normalize" in stages:  # defenses use the generated forms, or the human-reviewed ones where they exist
+    if "normalize" in stages:  # defenses rewrite the final forms: human-reviewed, else corrected (data/roman_fixed.csv)
+        fix = Path("data/roman_fixed.csv")
+        if not fix.exists():
+            print("normalize skipped: data/roman_fixed.csv not found", flush=True); return
+        fixed = pd.read_csv(fix).set_index("qid")
+
         def forms(r):
             g = dict(roms.get(r.qid) or {})
+            if r.qid in fixed.index:
+                for k in ("roman_natural", "roman_strict", "hinglish"):
+                    v = fixed.at[r.qid, k]
+                    if isinstance(v, str) and v.strip(): g[k] = v
             for k in ("roman_natural", "roman_strict", "hinglish"):
                 h = getattr(r, f"q_{k}_human", None)
                 if isinstance(h, str): g[k] = h
