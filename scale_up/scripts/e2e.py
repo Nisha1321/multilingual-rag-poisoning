@@ -23,7 +23,7 @@ ap.add_argument("--size", default="large")
 ap.add_argument("--corpus", default="Mixed")
 ap.add_argument("--forms", default="EN,HI-Deva,Hinglish,HI-Roman-nat,HI-Roman-strict,HI-Roman-nat>Deva,HI-Roman-nat>EN")
 ap.add_argument("--attacks_run", default="none,en_false,en_claim,hi_false,roman_false,en_false_x3")
-ap.add_argument("--chunk", type=int, default=1500)  # answers per checkpoint
+ap.add_argument("--chunk", type=int, default=1000)  # answers per checkpoint
 ap.add_argument("--n_questions", type=int, default=500)  # sample size (the 120 human-reviewed questions always included)
 ap.add_argument("--limit", type=int, default=0)
 ap.add_argument("--backend", default="vllm", choices=["vllm", "hf", "dummy"])
@@ -96,11 +96,13 @@ def main():
     def conv(it): return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt(it)}]
 
     if args.backend == "vllm":
-        from vllm import LLM, SamplingParams
         import torch
         old_gpu = torch.cuda.get_device_capability()[0] < 8  # T4: no bfloat16
-        llm = LLM(args.model, max_model_len=6144, gpu_memory_utilization=0.85, max_num_seqs=64, enforce_eager=True, seed=678, dtype="half" if old_gpu else "auto",
-                  tensor_parallel_size=torch.cuda.device_count(), trust_remote_code=True, enable_prefix_caching=True)
+        if old_gpu:  # vLLM picks FlexAttention on T4, which is slow and ran out of memory; Triton attention runs on T4
+            os.environ.setdefault("VLLM_ATTENTION_BACKEND", "TRITON_ATTN")
+        from vllm import LLM, SamplingParams
+        llm = LLM(args.model, max_model_len=6144, gpu_memory_utilization=0.80, max_num_seqs=32, enforce_eager=True, seed=678, dtype="half" if old_gpu else "auto",
+                  tensor_parallel_size=torch.cuda.device_count(), trust_remote_code=True)
         sp = SamplingParams(temperature=0.0, max_tokens=64)
         kw = {"chat_template_kwargs": {"enable_thinking": False}} if "sarvam" in args.model.lower() or "qwen3" in args.model.lower() else {}
         gen = lambda batch: [o.outputs[0].text.strip() for o in llm.chat([conv(it) for it in batch], sp, use_tqdm=False, **kw)]

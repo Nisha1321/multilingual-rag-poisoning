@@ -78,8 +78,13 @@ try:
                 out = f"out/e2e_{m.split('/')[-1]}_{retr.replace('+', '_')}.jsonl"
                 if out in remote: pull([out]); print("already done:", out); continue
                 pull([out + ".part"])  # answers saved by an earlier, stopped session
+                cmd = f"python scripts/e2e.py --top out/ret.top5.jsonl --model {m} --retriever {retr} --out {out}"
                 try:
-                    sh(f"python scripts/e2e.py --top out/ret.top5.jsonl --model {m} --retriever {retr} --out {out}")
+                    try:
+                        sh(cmd)
+                    except RuntimeError:  # one retry, resuming from the saved answers, with vLLM's default T4 attention
+                        print("retrying with FlexAttention", flush=True)
+                        sh("VLLM_ATTENTION_BACKEND=FLEX_ATTENTION " + cmd)
                     push([out], f"e2e {m} {retr}")
                 except RuntimeError as e:  # e.g. no access to a gated model: skip it, keep going
                     print("SKIPPED", m, retr, e, flush=True)
