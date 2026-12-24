@@ -71,7 +71,7 @@ try:
     elif STAGE == "e2e":
         pull(["data/questions_final.csv", "data/attacks.csv", "data/distractors.parquet", "out/ret.top5.jsonl"])
         models = os.environ.get("E2E_MODELS", "Qwen/Qwen2.5-7B-Instruct,CohereLabs/aya-expanse-8b,"
-                                              "meta-llama/Llama-3.1-8B-Instruct").split(",")
+                                              "Qwen/Qwen3-8B").split(",")
         retrievers = os.environ.get("E2E_RETRIEVERS", "BGE-M3").split(",")
         for m in models:
             for retr in retrievers:
