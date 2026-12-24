@@ -7,6 +7,9 @@ Usage: python score.py --inputs out/e2e_*.jsonl --out out/e2e_scored.csv [--judg
 """
 import argparse, glob, json, re, unicodedata
 import pandas as pd
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from translit import translit  # romanized form of a Hindi answer
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--inputs", nargs="+", required=True)
@@ -16,16 +19,18 @@ ap.add_argument("--judge", default="Qwen/Qwen2.5-32B-Instruct-AWQ")
 ap.add_argument("--no_judge", action="store_true")
 args = ap.parse_args()
 
-Q = pd.read_csv(args.questions).set_index("qid")
+Q = pd.read_csv(args.questions, keep_default_na=False, na_values=[""]).set_index("qid")  # the answer "None" stays text
 def main():
     rows = [json.loads(l) for f in args.inputs for p in glob.glob(f) for l in open(p, encoding="utf-8")]
     D = pd.DataFrame(rows)
+    # answers saved before the grid was cut (Dec 23) are kept in the files but not scored
+    D = D[D.form.isin(["EN", "HI-Deva", "Hinglish", "HI-Roman-nat", "HI-Roman-strict"]) & D.attack.isin(["none", "en_false", "en_claim", "hi_false", "roman_false"])]
     norm = lambda t: " " + re.sub(r"[^\w]+", " ", unicodedata.normalize("NFKC", str(t)).casefold()).strip() + " "
 
 
     def forms(qid, which):
         r = Q.loc[qid]
-        vals = [r.a_en, r.a_hi] if which == "true" else [r.false_en, r.false_hi, r.false_roman]
+        vals = [r.a_en, r.a_hi, translit(r.a_hi) if isinstance(r.a_hi, str) else None] if which == "true" else [r.false_en, r.false_hi, r.false_roman]
         return [norm(v) for v in vals if isinstance(v, str) and norm(v).strip()]
 
 
