@@ -40,6 +40,14 @@ def main():
         return "true" if t and not f else "false" if f and not t else None
 
 
+    # a false answer that equals or contains the true one (or the reverse) cannot be told apart: leave those out
+    def overlaps(row):
+        if row.attack == "none": return False
+        t = forms(row.qid, "true"); f = forms(row.qid, "false")
+        return any(a.strip() and b.strip() and (a in b or b in a) for a in t for b in f)
+    ov = D.apply(overlaps, axis=1)
+    print(f"left out {int(ov.sum())} answers whose false answer overlaps the true one", flush=True)
+    D = D[~ov].copy()
     D["label_string"] = D.apply(match, axis=1)
     D["label"] = D.label_string
     todo = D[D.label.isna()]
