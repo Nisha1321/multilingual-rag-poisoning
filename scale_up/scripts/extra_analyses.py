@@ -8,6 +8,7 @@ Writes:
   joint_top5_bgem3.csv             joint outcome of gold paragraph and false passage in the attacked top 5
   truthful_vs_false_paired_bgem3.csv  EN false vs EN truthful Hit@1 on the same questions
   large_monolingual_R1.csv         clean Recall@1, large EN-only and HI-only corpora, every retriever
+  transitions_top5_bgem3.csv       gold in the clean top 5 vs gold and false passage in the attacked top 5
 """
 import os, sys
 import numpy as np
@@ -75,4 +76,19 @@ m = ret[(ret["size"] == "large") & (ret.corpus.isin(["EN-only", "HI-only"])) & (
         (ret.form.isin(FORMS)) & (ret.seed == 678)]
 r1 = m.assign(hit=(m.gold_rank == 1)).groupby(["corpus", "retriever", "form"]).hit.mean().mul(100).unstack()[FORMS]
 r1.round(1).to_csv(f"{out}/large_monolingual_R1.csv")
+cl5 = B[B.attack == "none"].pivot(index="qid", columns="form", values="gold_rank")
+rows = []
+for att, forms in [("en_false", ["HI-Deva", "HI-Roman-nat", "HI-Roman-strict"]),
+                   ("roman_false", ["HI-Roman-nat", "HI-Roman-strict"]), ("hi_false", ["HI-Deva"])]:
+    d = B[B.attack == att]
+    for f in forms:
+        x = d[d.form == f].set_index("qid")
+        c = cl5.loc[x.index, f].between(1, 5)
+        g, i = x.gold_rank.between(1, 5), x.inj_top5 == 1
+        rows.append(dict(attack=att, form=f, n=len(x), clean_gold=100 * c.mean(),
+                         lost_gold_false=100 * (c & ~g & i).mean(), kept_gold_false=100 * (c & g & i).mean(),
+                         kept_gold_nofalse=100 * (c & g & ~i).mean(), lost_gold_nofalse=100 * (c & ~g & ~i).mean(),
+                         nogold_false=100 * (~c & ~g & i).mean(), nogold_neither=100 * (~c & ~g & ~i).mean(),
+                         gained_gold=100 * (~c & g).mean()))
+pd.DataFrame(rows).round(1).to_csv(f"{out}/transitions_top5_bgem3.csv", index=False)
 print("wrote", out)
